@@ -13,7 +13,7 @@ const EXCLUDE = new Set([
   'server.js', 'package.json', 'package-lock.json', 'wrangler.toml',
   '.gitignore', '.assetsignore', '.env', '.env.example', 'README.md',
   '_serve.ps1', '.git', '.github', 'node_modules', 'scripts', 'content',
-  '.deploy', '.wrangler'
+  '.deploy', '.wrangler', 'motion', 'tools', '.claude'
 ]);
 
 function copyDir(srcDir, destDir) {

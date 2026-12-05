@@ -11,7 +11,7 @@ module.exports = {
   logoFull: 'https://www.caraspartner.com/assets/logo-full.png',
   email: 'partner.caras@gmail.com',
   telephone: '+905554452414',
-  telephoneDisplay: '+90 555 445 24 14',
+  telephoneDisplay: '+90 555 445 2414',
   whatsapp: 'https://wa.me/905554452414',
   // Kept as a secondary contact line — still routes to WhatsApp on its own number.
   telephoneSecondary: '+905324556114',

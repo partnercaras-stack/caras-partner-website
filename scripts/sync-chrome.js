@@ -18,6 +18,8 @@ const PAGES = [
   'sss.html',
   'rezervasyon.html',
   'neden-caras.html',
+  'referanslar.html',
+  'paketler.html',
   'kvkk-gizlilik.html',
   'cerez-politikasi.html',
   'kullanim-kosullari.html',

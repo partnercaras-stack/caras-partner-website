@@ -20,9 +20,8 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#030708">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -90,7 +89,17 @@
 }
 </script>
 
+<div class="preloader" id="preloader" aria-hidden="true">
+  <img src="assets/logo-icon.png" alt="" class="preloader-mark">
+  <div class="preloader-bar"><i id="preloaderFill"></i></div>
+  <p class="preloader-text"><span>Yörüngeye giriliyor</span><b id="preloaderNum">0</b></p>
+</div>
+
+<canvas class="space" id="space" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
 <div class="grain"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="jump-flash" id="jumpFlash" aria-hidden="true"></div>
 
 <!-- ============ ANNOUNCEMENT BAR ============ -->
 <div class="announce-bar" id="announceBar">
@@ -105,7 +114,7 @@
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a href="#top" class="brand" aria-label="Caras Partner ana sayfa">
+    <a href="./" class="brand" aria-label="Caras Partner ana sayfa">
       <img src="assets/logo-icon.png" alt="" class="brand-mark">
       <span class="brand-word">Caras<em>Partner</em></span>
     </a>
@@ -183,6 +192,7 @@
       </div>
     </div>
   </details>
+      <a href="paketler">Paketler</a>
       <a href="blog">Blog</a>
       <a href="iletisim">İletişim</a>
       <a href="sss">S.S.S</a>
@@ -198,29 +208,37 @@
 </header>
 
 <!-- ============ HERO ============ -->
+<div class="hero-stage" id="heroStage">
 <section class="hero">
-  <img src="assets/logo-icon.png" alt="" class="hero-watermark" aria-hidden="true">
-  <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
-    <img src="assets/logo-icon.png" alt="Caras Partner" class="hero-logo reveal">
-    <p class="eyebrow reveal">DİJİTAL BÜYÜME AJANSI · TÜRKİYE GENELİ</p>
-    <h1 class="hero-title">
-      <span class="reveal" style="--d:0">İşletmenizi Dijitalde</span>
-      <span class="reveal" style="--d:1">Büyütüyoruz<span class="dot">.</span></span>
+  <p class="hud hud-tl" aria-hidden="true">CP-01 · Dijital Büyüme Ajansı</p>
+  <p class="hud hud-tr" aria-hidden="true">40.73°K 31.61°D · Bolu → Türkiye geneli</p>
+
+  <div class="hero-inner" id="heroInner">
+    <div class="orbit" aria-hidden="true">
+      <span class="ring ring-a"><i></i></span>
+      <span class="ring ring-b"><i></i></span>
+      <img src="assets/logo-icon.png" alt="" class="orbit-logo">
+    </div>
+    <p class="eyebrow">Dijital büyüme ajansı · Türkiye geneli</p>
+    <h1 class="hero-title hero-title-3" aria-label="İşletmenizi Dijitalde Büyütüyoruz.">
+      <span class="line" aria-hidden="true"><span data-split>İşletmenizi</span></span>
+      <span class="line" aria-hidden="true"><span data-split>Dijitalde</span></span>
+      <span class="line" aria-hidden="true"><span data-split>Büyütüyoruz</span><span class="dot" id="heroDot">.</span></span>
     </h1>
-    <p class="hero-sub reveal" style="--d:2">
+    <p class="hero-sub">
       Meta ve Google reklamlarında güçlü bir geçmişimiz var; bugün SEO'dan web sitesi ve
       mobil uygulama geliştirmeye, yapay zekâ destekli otomasyona kadar işletmenizin dijital
       büyümesi için ihtiyaç duyduğu çözümleri tek çatı altında sunuyoruz — hangi şehirde
       olursanız olun, Türkiye'nin her yerinde aynı kalitede.
     </p>
-    <div class="hero-actions reveal" style="--d:3">
-      <a href="rezervasyon" class="btn btn-solid btn-lg">Ücretsiz Dijital Analiz</a>
-      <a href="hizmetler" class="btn btn-outline btn-lg">
-        <span>Hizmetleri İncele</span>
-      </a>
+    <div class="hero-actions">
+      <a href="rezervasyon" class="btn btn-solid btn-lg" data-magnetic>Ücretsiz Dijital Analiz</a>
+      <a href="hizmetler" class="btn btn-outline btn-lg" data-magnetic><span>Hizmetleri İncele</span></a>
     </div>
   </div>
+
+  <div class="portal" id="portal" aria-hidden="true"></div>
+  <p class="scroll-hint" aria-hidden="true"><i></i>Kaydırın</p>
 
   <div class="hero-strip">
     <div class="strip-track">
@@ -233,6 +251,20 @@
       <span>Web Sitesi &amp; Yazılım</span><span class="sep">✦</span>
       <span>Yapay Zekâ &amp; Otomasyon</span><span class="sep">✦</span>
     </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ TANITIM FİLMİ ============ -->
+<section class="film" id="film">
+  <div class="wrap film-head">
+    <p class="kicker reveal">Tanıtım Filmi</p>
+    <h2 class="reveal">On iki saniyede <br>Caras Partner.</h2>
+  </div>
+  <div class="film-frame" id="filmFrame">
+    <video id="filmVideo" src="assets/film/caras-tanitim.mp4" poster="assets/film/caras-tanitim.jpg" muted loop playsinline preload="metadata" aria-label="Caras Partner tanıtım filmi"></video>
+    <span class="film-corner tl"></span><span class="film-corner tr"></span><span class="film-corner bl"></span><span class="film-corner br"></span>
+    <p class="hud film-hud" aria-hidden="true">● Yayında · Caras Partner</p>
   </div>
 </section>
 
@@ -292,6 +324,12 @@
 </section>
 <!-- HOME-SERVICES:END -->
 
+<!-- ============ AKAN ŞERİT ============ -->
+<div class="velocity-band" aria-hidden="true">
+  <div class="velocity-row" data-dir="-1"><span>Meta Ads ✦ Google Ads ✦ SEO ✦ Web Tasarım ✦ Yapay Zekâ ✦ Otomasyon ✦ </span><span>Meta Ads ✦ Google Ads ✦ SEO ✦ Web Tasarım ✦ Yapay Zekâ ✦ Otomasyon ✦ </span></div>
+  <div class="velocity-row velocity-row-fill" data-dir="1"><span>Odaklanan Büyür ✦ Türkiye Geneli ✦ Ölçülebilir Ciro ✦ Odaklanan Büyür ✦ Türkiye Geneli ✦ Ölçülebilir Ciro ✦ </span><span>Odaklanan Büyür ✦ Türkiye Geneli ✦ Ölçülebilir Ciro ✦ Odaklanan Büyür ✦ Türkiye Geneli ✦ Ölçülebilir Ciro ✦ </span></div>
+</div>
+
 <!-- ============ NEDEN META ============ -->
 <section class="section section-tint" id="neden-meta">
   <div class="wrap">
@@ -301,15 +339,15 @@
     </div>
 
     <div class="stat-grid">
-      <div class="stat-card reveal">
+      <div class="stat-card reveal" data-tilt>
         <span class="stat-num" data-count="3.56" data-suffix=" Milyar+">0</span>
         <p>Meta'nın (Facebook, Instagram, WhatsApp, Messenger) 2026 ilk çeyrek toplam günlük aktif kullanıcı sayısı</p>
       </div>
-      <div class="stat-card reveal">
+      <div class="stat-card reveal" data-tilt>
         <span class="stat-num" data-count="62.3" data-suffix=" Milyon">0</span>
         <p>Türkiye'deki 87,7 milyon nüfusun aktif sosyal medya kullanıcısı sayısı — We Are Social, 2026</p>
       </div>
-      <div class="stat-card reveal">
+      <div class="stat-card reveal" data-tilt>
         <span class="stat-num" data-hours="3" data-minutes="12">0s 0d</span>
         <p>Türkiye'de kullanıcıların günde WhatsApp, Instagram ve Facebook'ta (Meta uygulamaları) toplam geçirdiği ortalama süre</p>
       </div>
@@ -322,6 +360,19 @@
   </div>
 </section>
 
+<!-- ============ INFINITY ZOOM ============ -->
+<section class="infinity" id="infinity" aria-label="Reklam, SEO, web sitesi, yapay zekâ: hepsi tek çatı altında.">
+  <div class="infinity-pin">
+    <div class="tunnel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="inf-word">Reklam</p>
+    <p class="inf-word">SEO</p>
+    <p class="inf-word">Web sitesi</p>
+    <p class="inf-word">Yapay zekâ</p>
+    <p class="inf-word">Tek çatı<span>.</span></p>
+    <p class="hud inf-hud" aria-hidden="true">Yakınlaşma <b id="infZoom">1</b>×</p>
+  </div>
+</section>
+
 <!-- ============ ÇALIŞMA SÜRECİ ============ -->
 <section class="section" id="surec">
   <div class="wrap">
@@ -330,7 +381,8 @@
       <h2 class="reveal">Tanışmadan raporlamaya, beş net adım.</h2>
     </div>
 
-    <div class="timeline">
+    <div class="trajectory" aria-hidden="true"><i id="trajectoryFill"></i></div>
+    <div class="timeline" id="timelineTrack">
       <div class="timeline-item reveal">
         <div class="timeline-marker">01</div>
         <div class="timeline-body">
@@ -373,127 +425,13 @@
 <!-- ============ PAKETLER ============ -->
 <section class="section section-tint" id="paketler">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker reveal">Paketlerimiz</p>
-      <h2 class="reveal">Taahhüt süresi uzadıkça birim fiyat düşer.</h2>
-      <p class="section-note reveal">Hepsi çekirdek hizmetlerimizin tümünü içerir. Fiyatlara KDV dahil değildir; reklam bütçesi pakete dahil olmayıp doğrudan Meta'ya ödenir.</p>
-    </div>
-
-    <div class="pricing-grid">
-      <div class="price-card reveal">
-        <h3>Aylık</h3>
-        <p class="price"><span class="price-old">₺18.750</span><span>₺15.000</span><small>/ ay</small></p>
-        <p class="price-scope">Tam kampanya yönetimi ve büyüme danışmanlığı</p>
-        <ul>
-          <li>Meta Business hesabı kurulumu, denetimi ve kampanya stratejisi</li>
-          <li>Video ve fotoğraf çekimi için yönlendirme; çektiğiniz materyalin kurgulanıp reklama hazır hale getirilmesi</li>
-          <li>Rakip analizine dayalı kampanya ve indirim stratejisi önerileri</li>
-          <li>Haftalık A/B testleri (görsel, metin, hedef kitle)</li>
-          <li>Haftalık bütçe ve hedefleme optimizasyonu</li>
-          <li>Aylık yazılı performans raporu, strateji görüşmesi ve işletmenizi büyütmeye yönelik ek tavsiyeler</li>
-          <li>İstediğiniz zaman iptal edebilme</li>
-        </ul>
-        <a href="https://wa.me/905554452414?text=Merhaba%2C%20Ayl%C4%B1k%20paket%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn btn-outline btn-block">Başlayalım</a>
-        <p class="price-vat-note">Fiyatlara KDV dahil değildir</p>
+    <div class="enterprise-band pricing-teaser reveal">
+      <div>
+        <p class="kicker">Paketlerimiz</p>
+        <h3>Taahhüt süresi uzadıkça birim fiyat düşer.</h3>
+        <p>Aylık, 3 Aylık ve Kurumsal paketler ile web sitesi, SEO, Google Ads ve otomasyon hizmetlerinin güncel fiyatları tek sayfada.</p>
       </div>
-
-      <div class="price-card price-featured reveal">
-        <span class="price-badge">Önerilen</span>
-        <h3>3 Aylık</h3>
-        <p class="price"><span class="price-old">₺16.875</span><span>₺13.500</span><small>/ ay</small></p>
-        <p class="price-scope">Toplam ₺40.500 — Aylık paketteki her şey, sadece daha sık görüşme ve öncelikli destekle</p>
-        <ul>
-          <li>Aylık pakette yer alan tüm hizmetler</li>
-          <li>Yeniden pazarlama (retargeting) kampanyaları</li>
-          <li>Ayda 2 strateji görüşmesi</li>
-          <li>Öncelikli destek — daha hızlı geri dönüş</li>
-        </ul>
-        <a href="https://wa.me/905554452414?text=Merhaba%2C%203%20Ayl%C4%B1k%20paket%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn btn-lime btn-block">Başlayalım</a>
-        <p class="price-vat-note">Fiyatlara KDV dahil değildir</p>
-      </div>
-
-      <div class="price-card reveal">
-        <h3>Kurumsal</h3>
-        <p class="price"><span class="price-text">Özel Fiyatlandırma</span></p>
-        <p class="price-scope">Birden fazla marka/mağaza yöneten, sınırsız ölçekte büyümek isteyen işletmeler için</p>
-        <ul>
-          <li>3 Aylık paketteki her şey</li>
-          <li>Özel katılım süreci ve entegre çoklu marka yönetimi</li>
-          <li>SLA garantili yanıt/raporlama süreleri</li>
-          <li>Öncelikli WhatsApp/telefon desteği ve size özel bir hesap yöneticisi</li>
-        </ul>
-        <a href="rezervasyon" class="btn btn-outline btn-block">Teklif Alın</a>
-        <p class="price-vat-note">Minimum 3 aylık anlaşma ile fiyatlandırılır</p>
-      </div>
-    </div>
-
-    <div class="addons reveal">
-      <p class="kicker">Hizmetler</p>
-      <div class="addon-row">
-        <span class="addon-name"><a href="hizmetler/web-tasarim">Web Sitesi Tasarımı</a></span>
-        <span class="addon-desc">Mobil uyumlu, SEO uyumlu kurumsal web sitesi tasarımı</span>
-        <span class="addon-price">₺10.000'den başlayan</span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name"><a href="hizmetler/google-ads">Google Ads &amp; SEO Yönetimi</a></span>
-        <span class="addon-desc">Arama reklamları ve organik SEO'yu birlikte yöneten aylık paket</span>
-        <span class="addon-price">₺10.000 / ay</span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name">WhatsApp Business API Kurulumu</span>
-        <span class="addon-desc">Otomatik karşılama ve bildirim için WhatsApp entegrasyonu</span>
-        <span class="addon-price">₺10.000'den başlayan</span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name"><a href="hizmetler/ai-otomasyon">İş Geliştirme &amp; AI Entegrasyonu</a></span>
-        <span class="addon-desc">AI destekli süreç analizi ve verimlilik danışmanlığı</span>
-        <span class="addon-price">₺15.000'den başlayan</span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name"><a href="hizmetler/google-isletme-profili">Google İşletme Profili Kurulumu</a></span>
-        <span class="addon-desc">Profil kurulumu, kategori optimizasyonu ve doğrulama desteği</span>
-        <span class="addon-price">₺5.000</span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name"><a href="hizmetler/google-maps">Google Haritalar &amp; Yerel SEO</a></span>
-        <span class="addon-desc">Google Haritalar optimizasyonu ve yerel arama görünürlüğü</span>
-        <span class="addon-price">₺5.000'den başlayan / ay</span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name">Reklam Hesabı Kurtarma Desteği</span>
-        <span class="addon-desc">Kısıtlanan reklam hesapları için itiraz ve kurtarma süreci</span>
-        <span class="addon-price">₺5.000'den başlayan</span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name">Çeyreklik Derin Analiz</span>
-        <span class="addon-desc">Rakip ve pazar analizi</span>
-        <span class="addon-price">₺7.500 / çeyrek</span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name"><a href="hizmetler/landing-page">Landing Page Tasarımı</a></span>
-        <span class="addon-desc">Kampanyaya özel, dönüşüm odaklı sayfa tasarımı</span>
-        <span class="addon-price"><a href="https://wa.me/905554452414?text=Merhaba%2C%20Landing%20Page%20tasar%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Teklif Alın</a></span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name"><a href="hizmetler/sosyal-medya">Sosyal Medya Yönetimi</a></span>
-        <span class="addon-desc">İçerik takvimi, Reels/Stories üretimi ve yönetimi</span>
-        <span class="addon-price"><a href="https://wa.me/905554452414?text=Merhaba%2C%20Sosyal%20Medya%20Y%C3%B6netimi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Teklif Alın</a></span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name">Mobil Uygulama &amp; Özel Yazılım</span>
-        <span class="addon-desc">Randevu, sadakat ve sipariş uygulamaları; özel yazılım</span>
-        <span class="addon-price"><a href="https://wa.me/905554452414?text=Merhaba%2C%20Mobil%20Uygulama%20%2F%20%C3%96zel%20Yaz%C4%B1l%C4%B1m%20projemi%20anlatmak%20istiyorum." target="_blank" rel="noopener">Projenizi Anlatın</a></span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name"><a href="hizmetler/influencer-marketing">Influencer Marketing</a></span>
-        <span class="addon-desc">İçerik üretici araştırması ve kampanya yönetimi</span>
-        <span class="addon-price"><a href="https://wa.me/905554452414?text=Merhaba%2C%20Influencer%20Marketing%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">İletişime Geçin</a></span>
-      </div>
-      <div class="addon-row">
-        <span class="addon-name"><a href="hizmetler/dijital-pr">Dijital PR</a></span>
-        <span class="addon-desc">Marka görünürlüğü ve medya ilişkileri yönetimi</span>
-        <span class="addon-price"><a href="https://wa.me/905554452414?text=Merhaba%2C%20Dijital%20PR%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">İletişime Geçin</a></span>
-      </div>
+      <a href="paketler" class="btn btn-solid btn-lg" data-magnetic>Paketleri ve Fiyatları Gör</a>
     </div>
   </div>
 </section>
@@ -506,24 +444,51 @@
   </div>
   <div class="logos-marquee reveal">
     <div class="logos-track">
-      <img src="assets/clients/kadir-yildirim.png" alt="Kadir Yıldırım Men's Grooming" class="logo-item">
-      <img src="assets/clients/sonax.png" alt="SONAX" class="logo-item">
-      <img src="assets/clients/zenetsy.png" alt="Zenetsy VIP Güzellik Salonu" class="logo-item">
-      <img src="assets/clients/cmr-gayrimenkul.png" alt="CMR Gayrimenkul" class="logo-item">
-      <img src="assets/clients/bolu-elit.png" alt="Bolu Elit Pazarlama" class="logo-item">
-      <img src="assets/clients/coffee-lab.png" alt="Coffee Lab" class="logo-item">
-      <img src="assets/clients/ssk-art-design.png" alt="SSK Art Design" class="logo-item">
-      <img src="assets/clients/lego-club.png" alt="Lego Club" class="logo-item">
-      <img src="assets/clients/kadir-yildirim.png" alt="" class="logo-item" aria-hidden="true">
-      <img src="assets/clients/sonax.png" alt="" class="logo-item" aria-hidden="true">
-      <img src="assets/clients/zenetsy.png" alt="" class="logo-item" aria-hidden="true">
-      <img src="assets/clients/cmr-gayrimenkul.png" alt="" class="logo-item" aria-hidden="true">
-      <img src="assets/clients/bolu-elit.png" alt="" class="logo-item" aria-hidden="true">
-      <img src="assets/clients/coffee-lab.png" alt="" class="logo-item" aria-hidden="true">
-      <img src="assets/clients/ssk-art-design.png" alt="" class="logo-item" aria-hidden="true">
-      <img src="assets/clients/lego-club.png" alt="" class="logo-item" aria-hidden="true">
+      <img src="assets/clients/kadir-yildirim.png" alt="Kadir Yıldırım Men's Grooming" class="logo-item logo-kadir-yildirim" loading="lazy">
+      <img src="assets/clients/sonax.png" alt="SONAX" class="logo-item logo-sonax" loading="lazy">
+      <img src="assets/clients/zenetsy.png" alt="Zenetsy VIP Güzellik Salonu" class="logo-item logo-zenetsy" loading="lazy">
+      <img src="assets/clients/essa-ofis.png" alt="Essa Ofis" class="logo-item logo-essa-ofis" loading="lazy">
+      <img src="assets/clients/cmr-gayrimenkul.png" alt="CMR Gayrimenkul" class="logo-item logo-cmr-gayrimenkul" loading="lazy">
+      <img src="assets/clients/sumer-taksi.png" alt="Sümer Taksi · Sümer Tur" class="logo-item logo-sumer-taksi" loading="lazy">
+      <img src="assets/clients/bolu-elit.png" alt="Bolu Elit Pazarlama" class="logo-item logo-bolu-elit" loading="lazy">
+      <img src="assets/clients/pltgear.png" alt="PLTGEAR" class="logo-item logo-pltgear" loading="lazy">
+      <img src="assets/clients/coffee-lab.png" alt="Coffee Lab" class="logo-item logo-coffee-lab" loading="lazy">
+      <img src="assets/clients/natur-forcer.png" alt="Natur Forcer" class="logo-item logo-natur-forcer" loading="lazy">
+      <img src="assets/clients/ssk-art-design.png" alt="SSK Art Design" class="logo-item logo-ssk-art-design" loading="lazy">
+      <img src="assets/clients/ileri-metal.png" alt="İleri Metal" class="logo-item logo-ileri-metal" loading="lazy">
+      <img src="assets/clients/bolu-garanti.png" alt="Bolu Garanti Beton Kesim" class="logo-item logo-bolu-garanti" loading="lazy">
+      <img src="assets/clients/lego-club.png" alt="Lego Club" class="logo-item logo-lego-club" loading="lazy">
+      <img src="assets/clients/delta-saglik.png" alt="Delta Sağlık" class="logo-item logo-delta-saglik" loading="lazy">
+      <img src="assets/clients/ibrahim-akin.png" alt="İbrahim Akın Erkek Kuaförü" class="logo-item logo-ibrahim-akin" loading="lazy">
+      <img src="assets/clients/evde-fizik-tedavi.png" alt="Evde Fizik Tedavi Merkezi" class="logo-item logo-evde-fizik-tedavi" loading="lazy">
+      <img src="assets/clients/hedef-global.png" alt="Hedef Global Sigorta" class="logo-item logo-hedef-global" loading="lazy">
+      <img src="assets/clients/ufuk-mobilya.png" alt="Ufuk Mobilya" class="logo-item logo-ufuk-mobilya" loading="lazy">
+      <img src="assets/clients/asc-gayrimenkul.png" alt="ASC Gayrimenkul" class="logo-item logo-asc-gayrimenkul" loading="lazy">
+      <img src="assets/clients/boztas.png" alt="Boztaş Ltd. Şti." class="logo-item logo-boztas" loading="lazy">
+      <img src="assets/clients/kadir-yildirim.png" alt="" class="logo-item logo-kadir-yildirim" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/sonax.png" alt="" class="logo-item logo-sonax" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/zenetsy.png" alt="" class="logo-item logo-zenetsy" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/essa-ofis.png" alt="" class="logo-item logo-essa-ofis" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/cmr-gayrimenkul.png" alt="" class="logo-item logo-cmr-gayrimenkul" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/sumer-taksi.png" alt="" class="logo-item logo-sumer-taksi" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/bolu-elit.png" alt="" class="logo-item logo-bolu-elit" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/pltgear.png" alt="" class="logo-item logo-pltgear" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/coffee-lab.png" alt="" class="logo-item logo-coffee-lab" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/natur-forcer.png" alt="" class="logo-item logo-natur-forcer" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/ssk-art-design.png" alt="" class="logo-item logo-ssk-art-design" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/ileri-metal.png" alt="" class="logo-item logo-ileri-metal" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/bolu-garanti.png" alt="" class="logo-item logo-bolu-garanti" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/lego-club.png" alt="" class="logo-item logo-lego-club" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/delta-saglik.png" alt="" class="logo-item logo-delta-saglik" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/ibrahim-akin.png" alt="" class="logo-item logo-ibrahim-akin" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/evde-fizik-tedavi.png" alt="" class="logo-item logo-evde-fizik-tedavi" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/hedef-global.png" alt="" class="logo-item logo-hedef-global" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/ufuk-mobilya.png" alt="" class="logo-item logo-ufuk-mobilya" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/asc-gayrimenkul.png" alt="" class="logo-item logo-asc-gayrimenkul" loading="lazy" aria-hidden="true">
+      <img src="assets/clients/boztas.png" alt="" class="logo-item logo-boztas" loading="lazy" aria-hidden="true">
     </div>
   </div>
+  <p class="logos-more reveal"><a href="referanslar" class="btn btn-outline btn-lg" data-magnetic>25 referansın tümünü görün →</a></p>
 </section>
 
 <!-- ============ CTA BANNER ============ -->
@@ -533,7 +498,7 @@
     <h2 class="reveal">İşletmenizin dijital büyümesini birlikte konuşalım.</h2>
     <p class="reveal">30 dakikalık ücretsiz görüşmede mevcut durumunuzu değerlendirip, hangi kanalların işletmeniz için doğru olduğunu anlatalım.</p>
     <div class="hero-actions reveal">
-      <a href="rezervasyon" class="btn btn-lime btn-lg">Ücretsiz Dijital Analiz</a>
+      <a href="rezervasyon" class="btn btn-lime btn-lg" data-magnetic>Ücretsiz Dijital Analiz</a>
       <a href="https://wa.me/905554452414" class="btn btn-outline-light btn-lg" target="_blank" rel="noopener">WhatsApp'tan Yaz</a>
     </div>
   </div>
@@ -541,6 +506,7 @@
 
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
+  <p class="footer-giant" aria-hidden="true">Odaklanan Büyür.</p>
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <img src="assets/logo-icon.png" alt="" class="brand-mark footer-mark">
@@ -571,7 +537,7 @@
         <h4>Site</h4>
         <a href="neden-caras">Neden Caras?</a>
         <a href="./#surec">Süreç</a>
-        <a href="./#paketler">Paketler</a>
+        <a href="paketler">Paketler</a>
         <a href="./#referanslar">Referanslar</a>
         <a href="bolu">Bolu</a>
         <a href="rezervasyon">Rezervasyon</a>
@@ -579,7 +545,7 @@
       </div>
       <div>
         <h4>İletişim</h4>
-        <a href="https://wa.me/905554452414" target="_blank" rel="noopener">+90 555 445 24 14</a>
+        <a href="https://wa.me/905554452414" target="_blank" rel="noopener">+90 555 445 2414</a>
         <a href="https://wa.me/905324556114" target="_blank" rel="noopener">+90 532 455 6114</a>
         <a href="mailto:partner.caras@gmail.com">partner.caras@gmail.com</a>
         <a href="https://www.google.com/maps/dir//Caras+Partner+%7C+Dijital+Reklam+Ajans%C4%B1,+Tabaklar,+%C4%B0zzet+Baysal+Cd.+G%C3%BCler2+%C4%B0%C5%9F+Han%C4%B1,+14100+Bolu+Merkez%2FBolu/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x409d3f3187a5bc9f:0xc8f31d5a3ebb548?sa=X&ved=1t:57443&ictx=111" target="_blank" rel="noopener">Tabaklar, İzzet Baysal Cd. Güler2 İş Hanı, 14100 Merkez/Bolu</a>
@@ -608,20 +574,20 @@
 
 <div class="assistant-teaser" id="assistantTeaser">
   <button class="assistant-teaser-close" id="assistantTeaserClose" aria-label="Kapat">&times;</button>
-  Merhaba! 👋 Meta reklamları hakkında bir sorunuz mu var? Caras Asistan'a sorabilirsiniz.
+  Merhaba! 👋 Hizmetlerimiz veya fiyatlarımız hakkında bir sorunuz mu var? Caras Asistan'a sorabilirsiniz.
 </div>
 
 <div class="assistant-panel" id="assistantPanel" hidden>
   <div class="assistant-header">
     <div>
       <p class="assistant-title">Caras Asistan</p>
-      <p class="assistant-subtitle">Meta reklamları hakkında sorun</p>
+      <p class="assistant-subtitle">Hizmetler, fiyatlar ve süreç hakkında sorun</p>
     </div>
     <button class="assistant-close" id="assistantClose" aria-label="Kapat">&times;</button>
   </div>
   <div class="assistant-messages" id="assistantMessages">
     <div class="assistant-msg assistant-msg-bot">
-      Merhaba! Ben Caras Asistan 👋 Meta reklamları, hizmetlerimiz ve paketlerimiz hakkında sorularınızı yanıtlayabilirim. Nasıl yardımcı olabilirim?
+      Merhaba! Ben Caras Asistan 👋 Hizmetlerimiz, paketlerimiz, fiyatlarımız ve çalışma sürecimiz hakkındaki sorularınızı yanıtlayabilirim. Aşağıdan bir konu seçin ya da sorunuzu yazın.
     </div>
   </div>
   <form class="assistant-input-row" id="assistantForm">
@@ -641,6 +607,9 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
 <script src="script.js"></script>
 
 </body>

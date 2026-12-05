@@ -21,6 +21,8 @@ function buildSitemap() {
     { loc: '/sektorler', priority: '0.9' },
     { loc: '/blog', priority: '0.9' },
     { loc: '/neden-caras', priority: '0.6' },
+    { loc: '/referanslar', priority: '0.7' },
+    { loc: '/paketler', priority: '0.8' },
     { loc: '/iletisim', priority: '0.7' },
     { loc: '/rezervasyon', priority: '0.7' },
     { loc: '/sss', priority: '0.6' },

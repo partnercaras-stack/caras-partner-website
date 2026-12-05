@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Unbounded";
+        src: url("assets/fonts/Unbounded.ttf") format("truetype");
+        font-weight: 200 900;
+      }
+      :root {
+        --void: #030708;
+        --aurora: #3be477;
+        --lime: #c8f560;
+        --ice: #e9f5ee;
+        --dust: #8fa39a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--void);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: "Unbounded", sans-serif;
+        color: var(--ice);
+      }
+      #bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(38% 40% at 78% 18%, rgba(59, 228, 119, 0.16), transparent 70%),
+          radial-gradient(34% 36% at 12% 66%, rgba(91, 59, 255, 0.14), transparent 70%), var(--void);
+      }
+      #stars {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        font-size: 32px;
+        color: var(--aurora);
+      }
+      #stat-num {
+        font-weight: 800;
+        font-size: 196px;
+        letter-spacing: -0.06em;
+        line-height: 1;
+        color: var(--lime);
+        text-shadow: 0 0 90px rgba(200, 245, 96, 0.45);
+        margin: 34px 0 30px;
+        white-space: nowrap;
+      }
+      #stat-line {
+        font-weight: 600;
+        font-size: 54px;
+        letter-spacing: -0.04em;
+      }
+      .word {
+        font-weight: 800;
+        font-size: 230px;
+        letter-spacing: -0.06em;
+        line-height: 1;
+        white-space: nowrap;
+        text-shadow: 0 0 90px rgba(59, 228, 119, 0.4);
+      }
+      #w2-in {
+        color: var(--aurora);
+      }
+      .lime {
+        color: var(--lime);
+      }
+      #logo-img {
+        width: 230px;
+        height: 230px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 60px rgba(59, 228, 119, 0.75));
+        margin-bottom: 36px;
+      }
+      .title-line {
+        display: block;
+        overflow: hidden;
+        font-weight: 800;
+        font-size: 196px;
+        letter-spacing: -0.06em;
+        line-height: 1;
+        padding: 6px 0 16px;
+        white-space: nowrap;
+      }
+      #t2 {
+        color: var(--aurora);
+        text-shadow: 0 0 80px rgba(59, 228, 119, 0.45);
+        margin-top: -14px;
+      }
+      .ch {
+        display: inline-block;
+      }
+      #end-row {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        margin-top: 40px;
+      }
+      #end-pill {
+        font-weight: 600;
+        font-size: 34px;
+        letter-spacing: -0.03em;
+        color: #04130a;
+        background: linear-gradient(120deg, var(--aurora), var(--lime));
+        padding: 20px 44px;
+        border-radius: 100px;
+      }
+      #flash {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(200, 245, 96, 0.9), rgba(59, 228, 119, 0.35) 34%, transparent 66%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+      <div id="bg"></div>
+      <canvas id="stars" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <!-- 1: hedef kitle zaten orada -->
+      <div id="s-stat" class="clip scene" data-start="0" data-duration="3.05" data-track-index="1" data-layout-allow-overflow>
+        <div id="stat-in" class="stack">
+          <p id="stat-kicker" class="mono">Meta'da her gün aktif kullanıcı</p>
+          <p id="stat-num">3,56 MİLYAR+</p>
+          <p id="stat-line">Hedef kitleniz zaten orada.</p>
+        </div>
+      </div>
+
+      <!-- 2: infinity zoom kelimeleri -->
+      <div id="s-w1" class="clip scene" data-start="3" data-duration="1.15" data-track-index="2" data-layout-allow-overflow>
+        <p id="w1-in" class="word">REKLAM</p>
+      </div>
+      <div id="s-w2" class="clip scene" data-start="4.05" data-duration="1.15" data-track-index="3" data-layout-allow-overflow>
+        <p id="w2-in" class="word">WEB &amp; SEO</p>
+      </div>
+      <div id="s-w3" class="clip scene" data-start="5.1" data-duration="1.25" data-track-index="2" data-layout-allow-overflow>
+        <p id="w3-in" class="word">YAPAY ZEKÂ<span class="lime">.</span></p>
+      </div>
+
+      <!-- 3: marka -->
+      <div id="s-brand" class="clip scene" data-start="6.3" data-duration="5.7" data-track-index="4" data-layout-allow-overflow>
+        <div id="brand-in" class="stack">
+          <img id="logo-img" src="assets/logo-icon.png" alt="" />
+          <span class="title-line" id="t1"
+            ><span class="ch">O</span><span class="ch">D</span><span class="ch">A</span><span class="ch">K</span
+            ><span class="ch">L</span><span class="ch">A</span><span class="ch">N</span><span class="ch">A</span
+            ><span class="ch">N</span></span
+          >
+          <span class="title-line" id="t2"
+            ><span class="ch">B</span><span class="ch">Ü</span><span class="ch">Y</span><span class="ch">Ü</span
+            ><span class="ch">R</span><span class="ch lime">.</span></span
+          >
+          <div id="end-row">
+            <p id="end-mono" class="mono">Dijital büyüme ajansı · Türkiye geneli</p>
+            <p id="end-pill">caraspartner.com</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="s-flash" class="clip" data-start="0" data-duration="12" data-track-index="5" data-layout-ignore style="position: absolute; inset: 0">
+        <div id="flash"></div>
+      </div>
+    </div>
+
+    <script>
+      /* ---------- yıldız alanı + tünel: yalnızca zamanın fonksiyonu ---------- */
+      (function () {
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+        const W = 1920,
+          H = 1080,
+          CX = W / 2,
+          CY = H / 2,
+          SPAN = W * 0.5;
+
+        function mulberry32(a) {
+          return function () {
+            let t = (a += 0x6d2b79f5);
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        const rnd = mulberry32(1453);
+        const COLORS = ["233,245,238", "233,245,238", "233,245,238", "59,228,119", "200,245,96"];
+        const stars = [];
+        for (let i = 0; i < 900; i++) {
+          stars.push({ x: rnd() * 2 - 1, y: rnd() * 2 - 1, z: rnd(), c: COLORS[(rnd() * COLORS.length) | 0] });
+        }
+
+        // hız anahtarları [saniye, hız]; yol = hızın integrali
+        const V = [
+          [0, 1.5], [1.1, 0.45], [2.55, 0.45], [3.0, 1.7], [3.4, 0.8], [6.0, 0.8],
+          [6.3, 1.8], [7.3, 0.09], [10.9, 0.09], [12, 1.9],
+        ];
+        function speedAt(t) {
+          for (let i = 1; i < V.length; i++) {
+            if (t <= V[i][0]) {
+              const [t0, v0] = V[i - 1], [t1, v1] = V[i];
+              return v0 + ((v1 - v0) * (t - t0)) / (t1 - t0);
+            }
+          }
+          return V[V.length - 1][1];
+        }
+        function distAt(t) {
+          let d = 0;
+          for (let i = 1; i < V.length; i++) {
+            const [t0, v0] = V[i - 1], [t1, v1] = V[i];
+            if (t >= t1) d += ((v0 + v1) / 2) * (t1 - t0);
+            else {
+              const vt = v0 + ((v1 - v0) * (t - t0)) / (t1 - t0);
+              d += ((v0 + vt) / 2) * (t - t0);
+              break;
+            }
+          }
+          return d;
+        }
+        const clamp01 = (x) => Math.max(0, Math.min(1, x));
+        const fract = (x) => x - Math.floor(x);
+
+        function roundRect(x, y, s, r) {
+          ctx.beginPath();
+          ctx.moveTo(x - s + r, y - s);
+          ctx.arcTo(x + s, y - s, x + s, y + s, r);
+          ctx.arcTo(x + s, y + s, x - s, y + s, r);
+          ctx.arcTo(x - s, y + s, x - s, y - s, r);
+          ctx.arcTo(x - s, y - s, x + s, y - s, r);
+          ctx.closePath();
+        }
+
+        function renderAt(t) {
+          ctx.clearRect(0, 0, W, H);
+          const v = speedAt(t),
+            d = distAt(t) * 0.55;
+          ctx.lineCap = "round";
+          for (const s of stars) {
+            const z = fract(s.z - d) * 0.98 + 0.02;
+            const x = CX + (s.x / z) * SPAN,
+              y = CY + (s.y / z) * SPAN;
+            if (x < -80 || x > W + 80 || y < -80 || y > H + 80) continue;
+            const depth = 1 - z;
+            const tail = Math.min(1, z + v * 0.05);
+            ctx.strokeStyle = "rgba(" + s.c + "," + Math.min(1, depth * 1.2 + 0.1) + ")";
+            ctx.lineWidth = depth * 4 + 0.8;
+            ctx.beginPath();
+            ctx.moveTo(CX + (s.x / tail) * SPAN, CY + (s.y / tail) * SPAN);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+          }
+
+          // tünel halkaları: 2.7–6.6 sn arası
+          const ringAlpha = clamp01((t - 2.7) / 0.5) * clamp01((6.6 - t) / 0.5);
+          if (ringAlpha > 0) {
+            const N = 9,
+              phaseBase = (t - 2.7) * 0.42;
+            for (let i = 0; i < N; i++) {
+              const phase = fract(phaseBase + i / N);
+              const size = 9 * Math.pow(170, phase);
+              ctx.save();
+              ctx.translate(CX, CY);
+              ctx.rotate(((i * 13 + t * 26) * Math.PI) / 180);
+              ctx.strokeStyle = (i % 3 === 0 ? "rgba(200,245,96," : "rgba(59,228,119,") + Math.sin(phase * Math.PI) * 0.8 * ringAlpha + ")";
+              ctx.lineWidth = 1.5 + phase * 5;
+              ctx.shadowColor = "rgba(59,228,119,0.8)";
+              ctx.shadowBlur = 30;
+              roundRect(0, 0, size, size * 0.42);
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        }
+        window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+        renderAt(0);
+      })();
+
+      /* ---------- zaman çizelgesi ---------- */
+      const tl = gsap.timeline({ paused: true });
+
+      // 1 — istatistik
+      tl.fromTo("#stat-in", { scale: 0.2, opacity: 0, filter: "blur(18px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, 0.1);
+      tl.fromTo("#stat-in", { scale: 1 }, { scale: 1.06, duration: 1.6, ease: "none", immediateRender: false }, 0.85);
+      tl.fromTo("#stat-in", { scale: 1.06, opacity: 1 }, { scale: 16, opacity: 0, duration: 0.55, ease: "power3.in", immediateRender: false }, 2.45);
+
+      // 2 — kelimeler kameranın içinden geçer
+      [["#w1-in", 3], ["#w2-in", 4.05], ["#w3-in", 5.1]].forEach(([sel, at], i) => {
+        const hold = i === 2 ? 0.4 : 0.3;
+        tl.fromTo(sel, { scale: 0.06, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "expo.out" }, at);
+        tl.fromTo(sel, { scale: 1, opacity: 1 }, { scale: 18, opacity: 0, duration: 0.42, ease: "power3.in", immediateRender: false }, at + 0.4 + hold);
+      });
+
+      // 3 — marka
+      tl.fromTo("#logo-img", { scale: 9, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.1, ease: "expo.out" }, 6.35);
+      tl.fromTo("#t1 .ch", { yPercent: 120 }, { yPercent: 0, duration: 0.9, ease: "power4.out", stagger: 0.04 }, 6.8);
+      tl.fromTo("#t2 .ch", { yPercent: 120 }, { yPercent: 0, duration: 0.9, ease: "power4.out", stagger: 0.05 }, 7.1);
+      tl.fromTo("#end-mono", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 7.9);
+      tl.fromTo("#end-pill", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.8)" }, 8.1);
+      tl.fromTo("#brand-in", { scale: 1 }, { scale: 1.05, duration: 2.5, ease: "none" }, 8.4);
+      tl.fromTo("#brand-in", { scale: 1.05, opacity: 1 }, { scale: 14, opacity: 0, duration: 0.95, ease: "power3.in", immediateRender: false }, 11.0);
+
+      // geçiş parlamaları
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      [2.85, 6.2, 11.7].forEach((at) => {
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.75, duration: 0.18, ease: "power2.in", immediateRender: false }, at);
+        tl.fromTo("#flash", { opacity: 0.75 }, { opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, at + 0.18);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

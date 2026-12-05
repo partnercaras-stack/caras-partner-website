@@ -47,9 +47,8 @@ function renderHead({ base, title, description, canonicalPath, ogType = 'website
 <link rel="icon" href="${base}assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#030708">
 <link rel="stylesheet" href="${base}styles.css">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="Caras Partner">
@@ -120,7 +119,8 @@ function renderIndustriesDropdown(base) {
 }
 
 function renderHeader(base, opts = {}) {
-  const brandHref = opts.isHome ? '#top' : `${base}index.html`;
+  // Logo her sayfada ana sayfaya götürür (ana sayfadayken en üste döner).
+  const brandHref = opts.isHome ? './' : `${base}index.html`;
   return `<header class="site-header" id="top">
   <div class="wrap header-inner">
     <a href="${brandHref}" class="brand" aria-label="Caras Partner ana sayfa">
@@ -131,6 +131,7 @@ function renderHeader(base, opts = {}) {
       <a href="${base}neden-caras.html">Neden Caras?</a>
       ${renderServicesDropdown(base)}
       ${renderIndustriesDropdown(base)}
+      <a href="${base}paketler.html">Paketler</a>
       <a href="${base}blog.html">Blog</a>
       <a href="${base}iletisim.html">İletişim</a>
       <a href="${base}sss.html">S.S.S</a>
@@ -164,6 +165,7 @@ function renderFooter(base) {
     .join('\n        ');
 
   return `<footer class="site-footer">
+  <p class="footer-giant" aria-hidden="true">Odaklanan Büyür.</p>
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <img src="${base}assets/logo-icon.png" alt="" class="brand-mark footer-mark">
@@ -184,7 +186,7 @@ function renderFooter(base) {
         <h4>Site</h4>
         <a href="${base}neden-caras.html">Neden Caras?</a>
         <a href="${base}index.html#surec">Süreç</a>
-        <a href="${base}index.html#paketler">Paketler</a>
+        <a href="${base}paketler.html">Paketler</a>
         <a href="${base}index.html#referanslar">Referanslar</a>
         <a href="${base}bolu.html">Bolu</a>
         <a href="${base}rezervasyon.html">Rezervasyon</a>
@@ -223,20 +225,20 @@ function renderWidgets(base) {
 
 <div class="assistant-teaser" id="assistantTeaser">
   <button class="assistant-teaser-close" id="assistantTeaserClose" aria-label="Kapat">&times;</button>
-  Merhaba! 👋 Meta reklamları hakkında bir sorunuz mu var? Caras Asistan'a sorabilirsiniz.
+  Merhaba! 👋 Hizmetlerimiz veya fiyatlarımız hakkında bir sorunuz mu var? Caras Asistan'a sorabilirsiniz.
 </div>
 
 <div class="assistant-panel" id="assistantPanel" hidden>
   <div class="assistant-header">
     <div>
       <p class="assistant-title">Caras Asistan</p>
-      <p class="assistant-subtitle">Meta reklamları hakkında sorun</p>
+      <p class="assistant-subtitle">Hizmetler, fiyatlar ve süreç hakkında sorun</p>
     </div>
     <button class="assistant-close" id="assistantClose" aria-label="Kapat">&times;</button>
   </div>
   <div class="assistant-messages" id="assistantMessages">
     <div class="assistant-msg assistant-msg-bot">
-      Merhaba! Ben Caras Asistan 👋 Meta reklamları, hizmetlerimiz ve paketlerimiz hakkında sorularınızı yanıtlayabilirim. Nasıl yardımcı olabilirim?
+      Merhaba! Ben Caras Asistan 👋 Hizmetlerimiz, paketlerimiz, fiyatlarımız ve çalışma sürecimiz hakkındaki sorularınızı yanıtlayabilirim. Aşağıdan bir konu seçin ya da sorunuzu yazın.
     </div>
   </div>
   <form class="assistant-input-row" id="assistantForm">
