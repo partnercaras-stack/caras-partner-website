@@ -7,7 +7,7 @@ Write-Host "Serving $root on http://localhost:$port/"
 
 $mime = @{
   ".html"="text/html"; ".css"="text/css"; ".js"="application/javascript";
-  ".svg"="image/svg+xml"; ".png"="image/png"; ".jpg"="image/jpeg"; ".ico"="image/x-icon"
+  ".svg"="image/svg+xml"; ".png"="image/png"; ".jpg"="image/jpeg"; ".ico"="image/x-icon"; ".mp4"="video/mp4"; ".webp"="image/webp"; ".xml"="application/xml"
 }
 
 while ($listener.IsListening) {
@@ -17,6 +17,8 @@ while ($listener.IsListening) {
   $path = $req.Url.LocalPath
   if ($path -eq "/") { $path = "/index.html" }
   $filePath = Join-Path $root $path.TrimStart("/")
+  # Uzantısız adresler (ör. /rezervasyon) canlıdaki gibi .html dosyasına gider
+  if (-not (Test-Path $filePath -PathType Leaf) -and (Test-Path ($filePath + ".html") -PathType Leaf)) { $filePath = $filePath + ".html" }
   if (Test-Path $filePath -PathType Leaf) {
     $ext = [System.IO.Path]::GetExtension($filePath)
     $ct = $mime[$ext]

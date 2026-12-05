@@ -25,6 +25,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.caraspartner.com/referanslar</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/paketler</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.caraspartner.com/iletisim</loc>
     <priority>0.7</priority>
   </url>
@@ -167,6 +175,21 @@
   <url>
     <loc>https://www.caraspartner.com/sektorler/yerel-isletmeler</loc>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/blog/core-web-vitals-site-hizi-rehberi</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/blog/google-ads-donusum-takibi-nasil-kurulur</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/blog/whatsapp-business-otomasyonu-rehberi</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.caraspartner.com/blog/ppf-firmalari-icin-reklam-stratejisi-rehberi</loc>
