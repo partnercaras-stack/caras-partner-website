@@ -66,5 +66,8 @@ module.exports = {
     'Coffee Lab',
     'SSK Art Design',
     'Lego Club'
-  ]
+  ],
+  // Ölçüm: GA4 ölçüm kimliği ('G-XXXXXXXXXX' biçiminde). Boşken sitede hiçbir
+  // Google kodu yer almaz; doldurup `npm run build` alınca tüm sayfalara eklenir.
+  analytics: { ga4MeasurementId: '' }
 };

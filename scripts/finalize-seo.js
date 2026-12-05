@@ -105,7 +105,39 @@ function ensureSocialMeta(html) {
   return html.replace(/(<link rel="canonical" href="[^"]*">)/, `$1\n${tags}`);
 }
 
+// GA4 ölçüm bloğu: <!-- ANALYTICS:START --> ... <!-- ANALYTICS:END --> arası.
+// Kimlik boşsa blok tamamen kaldırılır; doluysa eklenir/güncellenir (idempotent).
+function analyticsId() {
+  const id = ((business.analytics && business.analytics.ga4MeasurementId) || '').trim();
+  if (id && !/^G-[A-Z0-9]{6,}$/.test(id)) {
+    throw new Error(`Geçersiz GA4 ölçüm kimliği: "${id}" (beklenen biçim: G-XXXXXXXXXX)`);
+  }
+  return id;
+}
+
+function analyticsBlock(id) {
+  return [
+    '<!-- ANALYTICS:START -->',
+    '<script>',
+    "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}",
+    "gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});",
+    "try{if(localStorage.getItem('carasCookieConsent')==='accepted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}",
+    `gtag('js',new Date());gtag('config','${id}');`,
+    '</script>',
+    `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>`,
+    '<!-- ANALYTICS:END -->'
+  ].join('\n');
+}
+
+function applyAnalytics(html, id) {
+  const blockRe = /[ \t]*<!-- ANALYTICS:START -->[\s\S]*?<!-- ANALYTICS:END -->[ \t]*\n?/;
+  const stripped = html.replace(blockRe, '');
+  if (!id) return stripped;
+  return stripped.replace('</head>', () => `${analyticsBlock(id)}\n</head>`);
+}
+
 function run() {
+  const gaId = analyticsId();
   let changed = 0;
   const files = listHtml();
   files.forEach((rel) => {
@@ -115,6 +147,7 @@ function run() {
     html = normalizeRelativeHrefs(html);
     html = ensureCanonical(html, rel);
     html = ensureSocialMeta(html);
+    html = applyAnalytics(html, gaId);
     if (html !== before) {
       fs.writeFileSync(fp, html, 'utf8');
       changed++;

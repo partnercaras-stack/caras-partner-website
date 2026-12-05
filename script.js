@@ -601,6 +601,10 @@ document.addEventListener('click', (e) => {
   if (localStorage.getItem('carasCookieConsent')) { banner.hidden = true; return; }
   banner.hidden = false;
   const choose = (value) => () => { localStorage.setItem('carasCookieConsent', value); banner.hidden = true; };
+  $('#cookieAccept').addEventListener('click', () => {
+    // Kabul edilince Google ölçümüne izin ver (kimlik girilmemişse gtag yoktur).
+    if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'granted' });
+  });
   $('#cookieAccept').addEventListener('click', choose('accepted'));
   $('#cookieReject').addEventListener('click', choose('rejected'));
 })();
@@ -908,6 +912,28 @@ const ASSISTANT_KB_URL = (() => {
 
     window.open(`https://wa.me/905554452414?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
+})();
+
+// ===================== ÖLÇÜM OLAYLARI =====================
+// GA4 kimliği girilmemişse window.gtag yoktur ve bu bölüm hiçbir şey yapmaz.
+// Kişisel veri (ad, telefon, mesaj) gönderilmez.
+(() => {
+  if (!window.gtag) return;
+  const send = (name, params) => window.gtag('event', name, params || {});
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest) return;
+    const link = e.target.closest('a[href]');
+    if (link) {
+      const href = link.getAttribute('href') || '';
+      const params = { link_text: (link.textContent || '').trim().slice(0, 60), page_path: location.pathname };
+      if (link.matches('a[href*="wa.me/"]')) send('whatsapp_click', params);
+      else if (href.startsWith('tel:')) send('phone_click', params);
+      else if (/rezervasyon$/.test(href) || href.includes('rezervasyon.html')) send('booking_cta_click', params);
+    }
+    if (e.target.closest('#assistantFab')) send('assistant_open', { page_path: location.pathname });
+  });
+  const form = $('#contactForm');
+  if (form) form.addEventListener('submit', () => send('contact_form_submit', { page_path: location.pathname }));
 })();
 
 // Yazı tipleri ve görseller yüklenince ölçüleri yenile.

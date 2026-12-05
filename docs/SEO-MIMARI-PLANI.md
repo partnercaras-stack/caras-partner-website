@@ -154,8 +154,12 @@ Bunlar siteye kod yazarak çözülemez; hesaplarda yapılması gerekir.
       ya da yapılan bir iş).
 - [ ] **Yerel kayıtlar:** Bolu Ticaret ve Sanayi Odası üye rehberi, yerel haber siteleri ve
       sektör rehberlerinde aynı NAP ile kayıt.
-- [ ] **Ölçüm:** siteye Google Analytics 4 ve Meta Pixel ekle. Şu an sitede ziyaretçi ve
-      dönüşüm ölçen bir kod yok; form, WhatsApp ve randevu tıklamaları ölçülmüyor.
+- [ ] **Ölçüm:** Google Analytics 4 altyapısı hazır (Consent Mode ile; çerez bandında
+      "Kabul Et" denmeden ölçüm depolaması kapalı). Etkinleştirmek için ölçüm kimliğini
+      (`G-XXXXXXXXXX`) `content/business.js` içindeki `analytics.ga4MeasurementId` alanına
+      yaz ve `npm run build` al; kimlik boşken sitede hiçbir Google kodu çıkmaz.
+      Gönderilen olaylar: `whatsapp_click`, `phone_click`, `booking_cta_click`,
+      `assistant_open`, `contact_form_submit`. Meta Pixel henüz eklenmedi.
 
 ### Sürekli
 
