@@ -154,12 +154,15 @@ Bunlar siteye kod yazarak çözülemez; hesaplarda yapılması gerekir.
       ya da yapılan bir iş).
 - [ ] **Yerel kayıtlar:** Bolu Ticaret ve Sanayi Odası üye rehberi, yerel haber siteleri ve
       sektör rehberlerinde aynı NAP ile kayıt.
-- [ ] **Ölçüm:** Google Analytics 4 altyapısı hazır (Consent Mode ile; çerez bandında
-      "Kabul Et" denmeden ölçüm depolaması kapalı). Etkinleştirmek için ölçüm kimliğini
-      (`G-XXXXXXXXXX`) `content/business.js` içindeki `analytics.ga4MeasurementId` alanına
-      yaz ve `npm run build` al; kimlik boşken sitede hiçbir Google kodu çıkmaz.
+- [x] **Ölçüm:** Google Analytics 4 canlıda (6 Aralık 2026). Mülk `caraspartner.com`,
+      ölçüm kimliği `G-X3FS2X1WRY` (`content/business.js` → `analytics.ga4MeasurementId`).
+      Consent Mode açık: çerez bandında "Kabul Et" denmeden ölçüm depolaması kapalı.
       Gönderilen olaylar: `whatsapp_click`, `phone_click`, `booking_cta_click`,
-      `assistant_open`, `contact_form_submit`. Meta Pixel henüz eklenmedi.
+      `assistant_open`, `contact_form_submit`; gerçek zamanlı raporda doğrulandı.
+      Kimliği boşaltıp build alırsanız sitede hiçbir Google kodu çıkmaz.
+- [ ] **Önemli faaliyetler:** Analytics → Yönetici → Etkinlikler'de `whatsapp_click`,
+      `phone_click`, `booking_cta_click` ve `contact_form_submit` için "Önemli faaliyet
+      olarak işaretle" seçilmeli; ilk veri geldikten sonra yapılabilir. Meta Pixel henüz eklenmedi.
 
 ### Sürekli
 
