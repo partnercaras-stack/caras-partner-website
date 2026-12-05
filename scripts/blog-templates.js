@@ -225,20 +225,20 @@ function renderWidgets(base) {
 
 <div class="assistant-teaser" id="assistantTeaser">
   <button class="assistant-teaser-close" id="assistantTeaserClose" aria-label="Kapat">&times;</button>
-  Merhaba! 👋 Meta reklamları hakkında bir sorunuz mu var? Caras Asistan'a sorabilirsiniz.
+  Merhaba! 👋 Hizmetlerimiz veya fiyatlarımız hakkında bir sorunuz mu var? Caras Asistan'a sorabilirsiniz.
 </div>
 
 <div class="assistant-panel" id="assistantPanel" hidden>
   <div class="assistant-header">
     <div>
       <p class="assistant-title">Caras Asistan</p>
-      <p class="assistant-subtitle">Meta reklamları hakkında sorun</p>
+      <p class="assistant-subtitle">Hizmetler, fiyatlar ve süreç hakkında sorun</p>
     </div>
     <button class="assistant-close" id="assistantClose" aria-label="Kapat">&times;</button>
   </div>
   <div class="assistant-messages" id="assistantMessages">
     <div class="assistant-msg assistant-msg-bot">
-      Merhaba! Ben Caras Asistan 👋 Meta reklamları, hizmetlerimiz ve paketlerimiz hakkında sorularınızı yanıtlayabilirim. Nasıl yardımcı olabilirim?
+      Merhaba! Ben Caras Asistan 👋 Hizmetlerimiz, paketlerimiz, fiyatlarımız ve çalışma sürecimiz hakkındaki sorularınızı yanıtlayabilirim. Aşağıdan bir konu seçin ya da sorunuzu yazın.
     </div>
   </div>
   <form class="assistant-input-row" id="assistantForm">

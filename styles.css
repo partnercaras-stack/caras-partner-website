@@ -1018,3 +1018,25 @@ html.h-scroll .timeline-body h3{font-size:1.7rem;}
 /* --- fiyat sayfası --- */
 .pricing-page{padding-top:0;}
 .pricing-teaser h3{max-width:18ch;}
+
+/* --- Caras Asistan: zengin yanıtlar, hızlı seçenekler, WhatsApp yönlendirme --- */
+.assistant-msg-bot{white-space:normal;}
+.assistant-msg-bot p{margin:0;}
+.assistant-msg-bot p + p,.assistant-msg-bot p + ul,.assistant-msg-bot ul + p{margin-top:8px;}
+.assistant-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px;}
+.assistant-list li{position:relative;padding-left:14px;font-size:0.86rem;line-height:1.45;color:rgba(233,245,238,0.88);}
+.assistant-list li::before{content:'';position:absolute;left:0;top:0.55em;width:5px;height:5px;border-radius:50%;background:var(--aurora);box-shadow:0 0 8px var(--aurora);}
+.assistant-note{font-size:0.78rem;color:var(--dust);}
+.assistant-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.assistant-link,.assistant-wa{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:100px;font-size:0.8rem;font-weight:700;line-height:1.2;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s;}
+.assistant-link{border:1px solid var(--line);color:var(--aurora);}
+.assistant-link:hover{border-color:var(--aurora);transform:translateY(-1px);}
+.assistant-wa{background:#25D366;color:#fff;}
+.assistant-wa::before{content:'';width:14px;height:14px;flex-shrink:0;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16.02 3C9.4 3 4 8.4 4 15.02c0 2.22.6 4.3 1.66 6.1L4 29l8.06-1.63a12.9 12.9 0 0 0 3.96.62c6.62 0 12.02-5.4 12.02-12.02C28.04 8.4 22.64 3 16.02 3z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16.02 3C9.4 3 4 8.4 4 15.02c0 2.22.6 4.3 1.66 6.1L4 29l8.06-1.63a12.9 12.9 0 0 0 3.96.62c6.62 0 12.02-5.4 12.02-12.02C28.04 8.4 22.64 3 16.02 3z'/%3E%3C/svg%3E") center/contain no-repeat;}
+.assistant-wa:hover{background:#1ebe5b;transform:translateY(-1px);}
+.assistant-chips{display:flex;flex-wrap:wrap;gap:6px;align-self:stretch;animation:chipsIn .4s var(--ease) both;}
+@keyframes chipsIn{from{opacity:0;transform:translateY(6px);}}
+.assistant-chip{padding:8px 12px;border-radius:100px;border:1px solid rgba(59,228,119,0.35);background:rgba(59,228,119,0.07);color:var(--ice);font-size:0.8rem;font-weight:600;text-align:left;line-height:1.25;transition:background .25s,border-color .25s,color .25s;}
+.assistant-chip:hover,.assistant-chip:focus-visible{background:var(--aurora);border-color:var(--aurora);color:#04130A;}

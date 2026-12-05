@@ -650,6 +650,16 @@ $$('.faq-item').forEach((item) => {
 });
 
 // ===================== CARAS ASİSTAN =====================
+// Tarayıcıda çalışır, hiçbir yapay zekâ API'sine bağlanmaz: ücretsiz ve limitsiz.
+// Bildiği her şey assets/asistan-bilgi.json'dadır; bu dosyayı scripts/build-assistant.js
+// sitenin kendi sayfalarından (paketler, S.S.S, hizmetler, sektörler, blog) üretir.
+// Soruya en uygun kaydı bulur, kısa yanıt + ilgili sayfa bağlantısı verir; emin
+// olamadığında soruyu önceden yazılmış olarak WhatsApp'a yönlendirir.
+const ASSISTANT_KB_URL = (() => {
+  const src = (document.currentScript && document.currentScript.src) || '';
+  try { return new URL('assets/asistan-bilgi.json', src || location.href).href; } catch (e) { return '/assets/asistan-bilgi.json'; }
+})();
+
 (() => {
   const fab = $('#assistantFab');
   const panel = $('#assistantPanel');
@@ -660,10 +670,206 @@ $$('.faq-item').forEach((item) => {
   const input = $('#assistantInput');
   const teaser = $('#assistantTeaser');
   const teaserClose = $('#assistantTeaserClose');
+  const subtitle = $('.assistant-subtitle', panel);
+  if (subtitle) subtitle.textContent = 'Hizmetler, fiyatlar ve süreç hakkında sorun';
 
-  const history = [];
+  let WA_BASE = 'https://wa.me/905554452414';
   let hasInteracted = false;
+  let started = false;
+  let lastQuestion = '';
 
+  // ---------- metin işleme ----------
+  const TR = { 'ı': 'i', 'ğ': 'g', 'ü': 'u', 'ş': 's', 'ö': 'o', 'ç': 'c', 'â': 'a', 'î': 'i', 'û': 'u' };
+  const norm = (s) => String(s).toLocaleLowerCase('tr').replace(/[ığüşöçâîû]/g, (c) => TR[c]).replace(/[^a-z0-9₺]+/g, ' ').trim();
+  const STOP = new Set('ve ile bir bu su o mi mu mi mudur midir ne ama icin gibi da de ki ya veya cok daha en her hangi siz sizin biz bizim ben benim var yok olan olarak nasil nedir neler nelerdir hakkinda bilgi almak istiyorum isterim acaba lutfen merhaba selam rica ederim musunuz misiniz mi'.split(' '));
+  // Eş anlamlılar: kullanıcının kelimesi → bilgi bankasındaki kelime
+  const SYN = {
+    ucret: 'fiyat', para: 'fiyat', tutar: 'fiyat', maliyet: 'fiyat', kac: 'fiyat', pahali: 'fiyat', ucuz: 'fiyat', butce: 'butce',
+    insta: 'instagram', ig: 'instagram', facebook: 'meta', fb: 'meta', face: 'meta',
+    site: 'web', websitesi: 'web', siteniz: 'web', sayfa: 'web',
+    numara: 'telefon', tel: 'telefon', ara: 'telefon', adres: 'adres', konum: 'adres', nerede: 'adres', nerdesiniz: 'adres',
+    randevu: 'gorusme', toplanti: 'gorusme', zoom: 'gorusme', gorusmek: 'gorusme', gorusebilir: 'gorusme',
+    yapay: 'ai', zeka: 'ai', otomasyon: 'otomasyon', bot: 'otomasyon', chatbot: 'otomasyon',
+    harita: 'haritalar', maps: 'haritalar', google: 'google', seo: 'seo',
+    iptal: 'iptal', sozlesme: 'sozlesme', taahhut: 'sozlesme', iade: 'iade', fatura: 'fatura', kdv: 'fatura',
+  };
+  const stem = (w) => (w.length > 6 ? w.slice(0, 6) : w);
+  // Soru kalıbı kelimeleri (kök hâliyle): anlam taşımaz, eşleşmeyi bulandırır.
+  const STOP_STEMS = new Set('bana bize sana yapars yapabi yapiyo yapmak verir veriyo musun yardim istiyo ogrenm almak alabil olur olurmu'.split(' '));
+  // Ekli kelimeleri ortak köke indir: "fiyatı", "fiyatlarınız" → "fiyat".
+  const ROOTS = [['fiyat', 'fiyat'], ['ucret', 'fiyat'], ['butce', 'butce'], ['reklam', 'reklam'], ['instagram', 'instagram'],
+    ['hizmet', 'hizmet'], ['paket', 'paket'], ['telefon', 'telefon'], ['gorus', 'gorusme'], ['randevu', 'gorusme'],
+    ['sehir', 'sehir'], ['otomasyon', 'otomasyon'], ['referans', 'referans'], ['iletisim', 'iletisim'], ['surec', 'surec']];
+  const root = (w) => { for (const [p, r] of ROOTS) if (w.startsWith(p)) return r; return null; };
+  const tokens = (s) => norm(s).split(' ').filter((w) => w && w.length > 1 && !STOP.has(w))
+    .map((w) => stem(root(w) || SYN[w] || SYN[stem(w)] || w)).filter((w) => !STOP_STEMS.has(w));
+
+  // ---------- bilgi bankası ----------
+  let kbPromise = null;
+  let index = null;
+  const TYPE_BOOST = { core: 1.4, price: 1.6, faq: 1.15, service: 1.1, industry: 1, article: 0.85 };
+  function loadKb() {
+    if (kbPromise) return kbPromise;
+    kbPromise = fetch(ASSISTANT_KB_URL).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((kb) => {
+      if (kb.whatsapp) WA_BASE = kb.whatsapp;
+      const df = new Map();
+      const docs = kb.docs.map((d) => {
+        const title = new Set(tokens(d.title));
+        const keys = new Set(tokens(d.keywords || ''));
+        const body = new Set(tokens(d.text + ' ' + (d.list || []).join(' ')));
+        new Set([...title, ...keys, ...body]).forEach((t) => df.set(t, (df.get(t) || 0) + 1));
+        return { d, title, keys, body };
+      });
+      const N = docs.length;
+      index = { docs, idf: (t) => Math.log(1 + N / (1 + (df.get(t) || 0))) };
+      return index;
+    });
+    return kbPromise;
+  }
+
+  function search(q) {
+    const qt = [...new Set(tokens(q))];
+    if (!qt.length || !index) return [];
+    // Fiyat kayıtları yalnızca soru fiyatla ilgiliyse öne çıksın.
+    const asksPrice = qt.includes('fiyat');
+    return index.docs.map((x) => {
+      let score = 0, hits = 0;
+      for (const t of qt) {
+        const w = index.idf(t);
+        const s = (x.title.has(t) ? 3 : 0) + (x.keys.has(t) ? 2.5 : 0) + (x.body.has(t) ? 1 : 0);
+        if (s) { hits++; score += w * Math.min(s, 4); }
+      }
+      // Sorudaki kelimelerin ne kadarı karşılandı?
+      const coverage = hits / qt.length;
+      const hasPrice = x.d.type === 'price' || x.d.id === 'paketler' || x.d.id === 'hizmet-fiyatlari';
+      let boost = TYPE_BOOST[x.d.type] || 1;
+      if (hasPrice && !asksPrice) boost *= 0.5;
+      if (!hasPrice && asksPrice) boost *= 0.6;
+      // Başlığı soruyla daha çok örtüşen (kısa ve odaklı) kayıt öne çıksın.
+      let titleHits = 0;
+      for (const t of qt) if (x.title.has(t)) titleHits++;
+      if (x.title.size) score += 2 * (titleHits / x.title.size) * qt.reduce((m, t) => Math.max(m, index.idf(t)), 0);
+      return { d: x.d, score: score * (0.4 + coverage) * boost, coverage };
+    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score);
+  }
+
+  // ---------- arayüz ----------
+  const scrollDown = () => { messagesEl.scrollTop = messagesEl.scrollHeight; };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const waLink = (msg) => WA_BASE + '?text=' + encodeURIComponent(msg);
+  const pageUrl = (u) => { try { return new URL(u.replace(/^\//, ''), new URL('./', ASSISTANT_KB_URL.replace(/assets\/asistan-bilgi\.json$/, ''))).href; } catch (e) { return u; } };
+
+  function addUser(text) {
+    messagesEl.appendChild(el('div', 'assistant-msg assistant-msg-user', text));
+    scrollDown();
+  }
+  function addBot({ text, list, after, link, wa, chips }) {
+    const msg = el('div', 'assistant-msg assistant-msg-bot');
+    if (text) msg.appendChild(el('p', null, text));
+    if (list && list.length) {
+      const ul = el('ul', 'assistant-list');
+      list.forEach((li) => ul.appendChild(el('li', null, li)));
+      msg.appendChild(ul);
+    }
+    if (after) msg.appendChild(el('p', 'assistant-note', after));
+    if (link || wa) {
+      const actions = el('div', 'assistant-actions');
+      if (link) {
+        const a = el('a', 'assistant-link', link.label + ' →');
+        a.href = pageUrl(link.url);
+        actions.appendChild(a);
+      }
+      if (wa) {
+        const b = el('a', 'assistant-wa', wa.label || "WhatsApp'tan yazın");
+        b.href = waLink(wa.msg); b.target = '_blank'; b.rel = 'noopener';
+        actions.appendChild(b);
+      }
+      msg.appendChild(actions);
+    }
+    messagesEl.appendChild(msg);
+    if (chips && chips.length) showChips(chips);
+    scrollDown();
+  }
+  function showChips(list) {
+    $$('.assistant-chips', messagesEl).forEach((c) => c.remove());
+    const row = el('div', 'assistant-chips');
+    list.forEach((label) => {
+      const b = el('button', 'assistant-chip', label);
+      b.type = 'button';
+      b.addEventListener('click', () => ask(label));
+      row.appendChild(b);
+    });
+    messagesEl.appendChild(row);
+    scrollDown();
+  }
+  function showTyping() {
+    const t = el('div', 'assistant-msg assistant-msg-bot assistant-msg-typing');
+    t.append(el('span'), el('span'), el('span'));
+    messagesEl.appendChild(t); scrollDown();
+    return t;
+  }
+
+  const START_CHIPS = ['Paketler ve fiyatlar', 'Hangi hizmetleri veriyorsunuz?', 'Ücretsiz görüşme', 'İletişim bilgileri'];
+  const handoff = (q) => `Merhaba, web sitenizdeki asistandan yazıyorum. Sorum: ${q}`;
+
+  // ---------- yanıt üretme ----------
+  function reply(q) {
+    const n = norm(q);
+    if (/^(merhaba|selam|selamlar|slm|mrb|iyi gunler|iyi aksamlar|gunaydin|hey|alo)\b/.test(n) && tokens(q).length <= 1) {
+      return { text: 'Merhaba! 👋 Hizmetlerimiz, paketlerimiz ve fiyatlarımız hakkında sorularınızı yanıtlayabilirim. Ne öğrenmek istersiniz?', chips: START_CHIPS };
+    }
+    if (/\b(tesekkur|sagol|sagolun|eyv|tesekkurler|cok iyi|harika)\b/.test(n)) {
+      return { text: 'Rica ederim! Başka bir sorunuz olursa buradayım. Detayları ekibimizle konuşmak isterseniz WhatsApp’tan yazabilirsiniz.', wa: { msg: 'Merhaba, web sitenizdeki asistandan yazıyorum.' }, chips: START_CHIPS };
+    }
+    if (/\b(insan|yetkili|temsilci|canli destek|biriyle|ekibinizle|musteri hizmet|whatsapp)/.test(n) && !/fiyat|api|otomasyon|kurulum/.test(n)) {
+      return { text: 'Tabii, sizi doğrudan ekibimize bağlayayım. Aşağıdaki butona dokunduğunuzda WhatsApp sohbetimiz açılır.', wa: { msg: handoff(lastQuestion || q), label: 'WhatsApp’ta ekibe bağlan' } };
+    }
+
+    const results = search(q);
+    const top = results[0];
+    // Eşik: zayıf eşleşmede uydurmak yerine ekibe yönlendir.
+    if (!top || top.score < 2.2 || top.coverage < 0.34) {
+      return {
+        text: 'Bu soruyu en doğru şekilde ekibimiz yanıtlar. Sorunuzu WhatsApp’a hazır olarak aktarıyorum; tek dokunuşla gönderebilirsiniz.',
+        wa: { msg: handoff(q), label: 'Sorumu WhatsApp’tan gönder' },
+        chips: START_CHIPS,
+      };
+    }
+    const d = top.d;
+    const linkLabel = { core: 'Sayfaya git', price: 'Tüm fiyatlar', faq: 'Detaylı bilgi', service: 'Hizmet sayfası', industry: 'Sektör sayfası', article: 'Yazının tamamı' }[d.type] || 'Detaylı bilgi';
+    const related = results.slice(1).filter((r) => r.d.type !== 'faq' && r.d.title !== d.title && r.score > top.score * 0.55).slice(0, 2).map((r) => r.d.title);
+    return {
+      text: d.text,
+      list: d.list,
+      after: d.after,
+      link: d.url ? { url: d.url, label: linkLabel } : null,
+      wa: { msg: d.wa || handoff(q), label: d.type === 'price' || d.id === 'paketler' ? 'Teklif / bilgi al' : 'WhatsApp’tan sorun' },
+      chips: related.length ? related : null,
+    };
+  }
+
+  async function ask(q) {
+    q = String(q).trim().slice(0, 300);
+    if (!q) return;
+    $$('.assistant-chips', messagesEl).forEach((c) => c.remove());
+    addUser(q);
+    input.value = '';
+    const typing = showTyping();
+    const started = performance.now();
+    let out;
+    try {
+      await loadKb();
+      out = reply(q);
+    } catch (e) {
+      out = { text: 'Şu anda bilgilere ulaşamadım. Sorunuzu doğrudan ekibimize iletebilirsiniz.', wa: { msg: handoff(q), label: 'Sorumu WhatsApp’tan gönder' } };
+    }
+    lastQuestion = q;
+    // Doğal görünmesi için kısa bir yazıyor... süresi
+    const wait = Math.max(0, 450 + Math.min(500, q.length * 8) - (performance.now() - started));
+    setTimeout(() => { typing.remove(); addBot(out); }, wait);
+  }
+
+  // ---------- panel ----------
   function openPanel() {
     panel.hidden = false;
     requestAnimationFrame(() => panel.classList.add('open'));
@@ -671,6 +877,9 @@ $$('.faq-item').forEach((item) => {
     hideTeaser();
     hasInteracted = true;
     sessionStorage.setItem('carasAsistanSeen', '1');
+    loadKb().catch(() => {});
+    if (!started) { started = true; showChips(START_CHIPS); }
+    if (FINE) setTimeout(() => input.focus(), 250);
   }
   function closePanel() {
     panel.classList.remove('open');
@@ -683,23 +892,6 @@ $$('.faq-item').forEach((item) => {
   }
   function hideTeaser() { teaser.classList.remove('open'); }
 
-  function addMessage(role, text) {
-    const el = document.createElement('div');
-    el.className = 'assistant-msg ' + (role === 'user' ? 'assistant-msg-user' : 'assistant-msg-bot');
-    el.textContent = text;
-    messagesEl.appendChild(el);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return el;
-  }
-  function showTyping() {
-    const el = document.createElement('div');
-    el.className = 'assistant-msg assistant-msg-bot assistant-msg-typing';
-    el.innerHTML = '<span></span><span></span><span></span>';
-    messagesEl.appendChild(el);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return el;
-  }
-
   fab.addEventListener('click', () => (panel.classList.contains('open') ? closePanel() : openPanel()));
   closeBtn.addEventListener('click', closePanel);
   teaser.addEventListener('click', openPanel);
@@ -709,35 +901,8 @@ $$('.faq-item').forEach((item) => {
     sessionStorage.setItem('carasAsistanSeen', '1');
     hideTeaser();
   });
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
-    addMessage('user', text);
-    history.push({ role: 'user', content: text });
-    input.value = '';
-    input.disabled = true;
-    const typingEl = showTyping();
-    try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history }),
-      });
-      const data = await res.json();
-      typingEl.remove();
-      const reply = data.reply || 'Üzgünüm, şu anda yanıt veremiyorum. WhatsApp üzerinden yazabilirsiniz: +90 555 445 24 14';
-      addMessage('bot', reply);
-      history.push({ role: 'assistant', content: reply });
-    } catch (err) {
-      typingEl.remove();
-      addMessage('bot', 'Bağlantı sorunu yaşıyoruz. WhatsApp üzerinden yazabilirsiniz: +90 555 445 24 14');
-    } finally {
-      input.disabled = false;
-      input.focus();
-    }
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
 
   // Oturum başına bir kez, hero yakınlaşması bittikten sonra göster.
   setTimeout(showTeaser, 6500);
