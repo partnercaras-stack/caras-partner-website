@@ -18,6 +18,16 @@ const path = require('path');
 const business = require('../content/business');
 
 const ROOT = path.join(__dirname, '..');
+
+// styles.css ve script.js adreslerine içeriğe bağlı sürüm numarası eklenir
+// (styles.css?v=ab12cd34). Dosya değişince adres de değişir; tarayıcı eski
+// önbelleği kullanamaz. Böylece yeni sayfa eski stil dosyasıyla görüntülenmez.
+const crypto = require('crypto');
+const assetHash = (file) => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, file))).digest('hex').slice(0, 8);
+const ASSET_VERSIONS = { 'styles.css': assetHash('styles.css'), 'script.js': assetHash('script.js') };
+function applyAssetVersion(html) {
+  return html.replace(/((?:href|src)="(?:\.\.\/|\/)*)(styles\.css|script\.js)(?:\?v=[a-f0-9]+)?"/g, (_, pre, file) => `${pre}${file}?v=${ASSET_VERSIONS[file]}"`);
+}
 const SITE_URL = business.url; // e.g. https://www.caraspartner.com
 const DIRS = ['', 'blog', 'hizmetler', 'sektorler', 'bolu'];
 
@@ -148,6 +158,7 @@ function run() {
     html = ensureCanonical(html, rel);
     html = ensureSocialMeta(html);
     html = applyAnalytics(html, gaId);
+    html = applyAssetVersion(html);
     if (html !== before) {
       fs.writeFileSync(fp, html, 'utf8');
       changed++;

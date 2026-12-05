@@ -33,8 +33,10 @@ const section = `<!-- HOME-REVIEWS:START -->
       </a>
     </div>
   </div>
-  <div class="reviews-rail" tabindex="0" aria-label="Müşteri yorumları, yana kaydırılabilir">
+  <div class="wrap">
+    <div class="reviews-grid">
 ${cards}
+    </div>
   </div>
 </section>
 <!-- HOME-REVIEWS:END -->`;
