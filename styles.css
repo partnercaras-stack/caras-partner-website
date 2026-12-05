@@ -59,7 +59,7 @@ input,textarea{font-family:inherit;font-size:1rem;}
     radial-gradient(38% 34% at 78% 18%,rgba(59,228,119,0.13),transparent 70%),
     radial-gradient(34% 30% at 12% 62%,rgba(91,59,255,0.11),transparent 70%),
     radial-gradient(40% 36% at 60% 96%,rgba(31,122,68,0.16),transparent 70%);
-  animation:nebulaDrift 38s ease-in-out infinite alternate;
+  
 }
 @keyframes nebulaDrift{to{transform:translate3d(-4%,3%,0) scale(1.08);}}
 .grain{
@@ -1040,3 +1040,14 @@ html.h-scroll .timeline-body h3{font-size:1.7rem;}
 @keyframes chipsIn{from{opacity:0;transform:translateY(6px);}}
 .assistant-chip{padding:8px 12px;border-radius:100px;border:1px solid rgba(59,228,119,0.35);background:rgba(59,228,119,0.07);color:var(--ice);font-size:0.8rem;font-weight:600;text-align:left;line-height:1.25;transition:background .25s,border-color .25s,color .25s;}
 .assistant-chip:hover,.assistant-chip:focus-visible{background:var(--aurora);border-color:var(--aurora);color:#04130A;}
+
+/* =====================================================================
+   SAKİN ARKA PLAN
+   Arka plan ve kartlar kendi kendine hareket etmez; göz metinde kalır.
+   Hareket yalnızca kullanıcı kaydırdığında ya da üzerine geldiğinde olur.
+   ===================================================================== */
+.section::before,.cta-banner::before,.section:nth-of-type(even)::before{animation:none;opacity:0.45;background:none;}
+.stat-card,.feature-card,.service-card,.ref-card,.price-card,.blog-card,.tile-card{animation:none;}
+.stat-card::before{animation:none;background:none;}
+.feature-card::before,.service-card::before{animation:none;}
+.footer-giant{animation:none;background:none;}

@@ -71,7 +71,8 @@ let lenis = null;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = canvas.width = Math.floor(window.innerWidth * dpr);
     h = canvas.height = Math.floor(window.innerHeight * dpr);
-    const count = Math.min(900, Math.floor((window.innerWidth * window.innerHeight) / (FINE ? 1700 : 2600)));
+    // Arka plan okumayı bölmesin: az sayıda, soluk yıldız.
+    const count = Math.min(320, Math.floor((window.innerWidth * window.innerHeight) / (FINE ? 4800 : 6000)));
     stars = Array.from({ length: count }, () => makeStar(true));
   }
 
@@ -115,8 +116,8 @@ let lenis = null;
       const x = cx + (s.x / s.z) * span, y = cy + (s.y / s.z) * span;
       if (x < -50 || x > w + 50 || y < -50 || y > h + 50) { Object.assign(s, makeStar(false)); continue; }
       const depth = 1 - s.z;
-      const alpha = Math.min(1, depth * 1.15 + 0.08);
-      const size = (depth * 1.9 + 0.35) * dpr;
+      const alpha = Math.min(0.75, depth * 0.6 + 0.05) * (0.8 + Math.min(space.warp, 1) * 0.2);
+      const size = (depth * 1.3 + 0.35) * dpr;
       if (streak) {
         const tail = Math.min(1, pz + speed * 0.045);
         ctx.strokeStyle = `rgba(${s.c},${alpha})`;
@@ -130,7 +131,7 @@ let lenis = null;
         ctx.fillRect(x - size / 2, y - size / 2, size, size);
       }
     }
-    if (dt > 0) drawMeteors(dt);
+    
   }
 
   resize();
@@ -146,9 +147,10 @@ let lenis = null;
     const y = window.scrollY;
     const velocity = Math.abs(y - lastY) / Math.max(dt, 0.001); // px/sn
     lastY = y;
-    const target = Math.min(1.2, velocity / 2400) + space.boost;
+    // Kaydırma hızı yıldızları hızlandırmaz; yalnızca bilinçli geçiş anları (hero yakınlaşması, atlayış) hızlandırır.
+    const target = space.boost;
     space.warp += (target - space.warp) * 0.09;
-    draw(dt, 0.035 + space.warp * 1.9);
+    draw(dt, 0.004 + space.warp * 1.3);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -173,7 +175,7 @@ function hyperjump(target) {
   if (MOTION) {
     gsap.killTweensOf(space);
     gsap.timeline()
-      .to(space, { boost: 1.5, duration: 0.35, ease: 'power2.in' })
+      .to(space, { boost: 1, duration: 0.35, ease: 'power2.in' })
       .to(space, { boost: 0, duration: 1.1, ease: 'power3.out' }, 0.75);
     if (flash) gsap.fromTo(flash, { opacity: 0 }, { opacity: 0.85, duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.inOut', delay: 0.15 });
   }
@@ -358,7 +360,7 @@ function scramble(el) {
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.5,
-      onUpdate: (self) => { space.boost = Math.sin(self.progress * Math.PI) * 1.1; },
+      onUpdate: (self) => { space.boost = Math.sin(self.progress * Math.PI) * 0.7; },
       onLeave: () => { space.boost = 0; },
       onLeaveBack: () => { space.boost = 0; },
     },
@@ -425,7 +427,7 @@ function scramble(el) {
     p: 1, ease: 'none', onUpdate: render,
     scrollTrigger: {
       trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.4,
-      onToggle: (self) => { space.boost = self.isActive ? 0.45 : 0; },
+      onToggle: (self) => { space.boost = self.isActive ? 0.12 : 0; },
     },
   });
   render();
