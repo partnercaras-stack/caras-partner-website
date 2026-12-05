@@ -69,5 +69,5 @@ module.exports = {
   ],
   // Ölçüm: GA4 ölçüm kimliği ('G-XXXXXXXXXX' biçiminde). Boşken sitede hiçbir
   // Google kodu yer almaz; doldurup `npm run build` alınca tüm sayfalara eklenir.
-  analytics: { ga4MeasurementId: '' }
+  analytics: { ga4MeasurementId: 'G-X3FS2X1WRY' }
 };
