@@ -30,7 +30,7 @@ const foot = shell.slice(shell.indexOf('<footer class="site-footer">'));
 head = head
   .replace(/kvkk-gizlilik/g, 'referanslar')
   .replace(/KVKK ve Gizlilik Politikası — Caras Partner/g, 'Referanslar — Caras Partner')
-  .replace(/Caras Partner KVKK Aydınlatma Metni ve Gizlilik Politikası\./g, "Caras Partner'ın birlikte çalıştığı markalar ve işletmeler.")
+  .replace(/Caras Partner KVKK Aydınlatma Metni ve Gizlilik Politikası\./g, "Caras Partner referansları: Bolu ve Türkiye genelinde birlikte çalıştığımız markalar ve işletmelerin logoları.")
   .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="Caras Partner\'ın birlikte çalıştığı markalar ve işletmeler.">')
   .replace('<div class="grain"></div>', '<canvas class="space" id="space" aria-hidden="true"></canvas>\n<div class="nebula" aria-hidden="true"></div>\n<div class="grain"></div>');
 

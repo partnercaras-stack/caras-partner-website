@@ -18,7 +18,7 @@ const warnings = [];
 const err = (m) => errors.push(m);
 const warn = (m) => warnings.push(m);
 
-const PUBLIC_DIRS = ['', 'blog', 'hizmetler', 'sektorler'];
+const PUBLIC_DIRS = ['', 'blog', 'hizmetler', 'sektorler', 'bolu'];
 // Pages deliberately outside the sitemap (orphan/legacy or error pages).
 const NOT_IN_SITEMAP = new Set(['404.html', 'case-studies.html']);
 

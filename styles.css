@@ -1051,3 +1051,104 @@ html.h-scroll .timeline-body h3{font-size:1.7rem;}
 .stat-card::before{animation:none;background:none;}
 .feature-card::before,.service-card::before{animation:none;}
 .footer-giant{animation:none;background:none;}
+
+/* --- Tanıtım filmi: çerçeve ve kenar yok. Ekranın iki ucuna kadar uzanır,
+       üstte ve altta arka plana eriyerek kaybolur. --- */
+.film-frame{
+  width:100%;max-width:none;margin:0;border:0;border-radius:0 !important;background:none;box-shadow:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 74%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 74%,transparent 100%);
+}
+.film-corner,.film-hud{display:none;}
+.film{padding-bottom:clamp(40px,6vw,90px);}
+.film-head{margin-bottom:0;position:relative;z-index:1;}
+
+
+/* =====================================================================
+   SADELEŞTİRME (göz yoran noktalar)
+   ===================================================================== */
+/* Giriş animasyonu tek etki: bulanıklık yok, kısa kayma + belirme. */
+.reveal{filter:none;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.reveal.in-view{transform:none;}
+/* Asistan butonu sürekli atmaz; açılışta üç kez dikkat çeker. */
+.fab-assistant::after{animation-iteration-count:3;animation-fill-mode:forwards;}
+/* Hero altındaki şerit daha yavaş akar. */
+.strip-track{animation-duration:70s;}
+@media (max-width:700px){
+  /* İki yüzen buton sağda üst üste durur; sola yaslı metni kapatmaz. */
+  .fab-assistant{left:auto;right:16px;bottom:78px;width:46px;height:46px;}
+  .fab-whatsapp{width:46px;height:46px;}
+  .fab-whatsapp svg{width:24px;height:24px;}
+  .assistant-teaser{left:auto;right:16px;bottom:134px;border-bottom-left-radius:18px;border-bottom-right-radius:4px;}
+  .assistant-panel{bottom:12px;height:min(560px,calc(100svh - 96px));z-index:730;transform-origin:bottom right;}
+  /* Hero ilk ekrana sığsın. */
+  .orbit{width:64px;margin-bottom:12px;}
+  .hero-sub{font-size:0.9rem;line-height:1.55;margin-bottom:18px;}
+  .hero-actions{gap:10px;}
+  .hero-actions .btn-lg{padding:15px 24px;font-size:0.95rem;}
+  .eyebrow{letter-spacing:0.14em;font-size:0.64rem;}
+  /* Footer'daki dev yazı ekrana sığsın. */
+  .footer-giant{font-size:6.3vw;-webkit-text-stroke:0.6px rgba(233,245,238,0.28);}
+  /* Dev yazı şeridi mobilde daha sakin. */
+  .velocity-row{font-size:2rem;-webkit-text-stroke:0.6px rgba(233,245,238,0.26);}
+  .velocity-row-fill{text-shadow:none;}
+  .announce-bar{font-size:0.74rem;line-height:1.45;}
+}
+
+/* =====================================================================
+   MÜŞTERİ YORUMLARI (Google İşletme Profili)
+   Kendi kendine kaymaz; ziyaretçi yana kaydırır.
+   ===================================================================== */
+.reviews-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;max-width:none;margin-bottom:clamp(28px,4vw,48px);}
+.reviews-score{display:flex;align-items:center;gap:16px;padding:14px 22px;border-radius:20px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);transition:border-color .3s,transform .3s var(--ease);}
+.reviews-score:hover{border-color:rgba(59,228,119,0.5);transform:translateY(-2px);}
+.reviews-score strong{font-family:var(--ff-display);font-weight:800;font-size:2.4rem;letter-spacing:-0.05em;line-height:1;color:var(--lime);}
+.reviews-score small{display:block;margin-top:6px;font-size:0.8rem;color:var(--dust);}
+.review-stars{display:inline-flex;gap:3px;}
+.review-stars svg{width:15px;height:15px;fill:#F5C542;}
+.reviews-rail{
+  display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  padding:4px max(32px,calc((100vw - 1216px) / 2)) 22px;scroll-padding-inline:max(32px,calc((100vw - 1216px) / 2));
+  scrollbar-width:thin;scrollbar-color:rgba(59,228,119,0.4) transparent;
+}
+.reviews-rail::-webkit-scrollbar{height:6px;}
+.reviews-rail::-webkit-scrollbar-thumb{background:rgba(59,228,119,0.35);border-radius:6px;}
+.review-card{
+  flex:0 0 min(400px,82vw);scroll-snap-align:start;margin:0;padding:26px 26px 22px;display:flex;flex-direction:column;gap:16px;
+  border-radius:var(--radius);border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.review-card blockquote{margin:0;color:rgba(233,245,238,0.9);font-size:0.96rem;line-height:1.65;flex:1;}
+.review-card figcaption{display:flex;align-items:center;gap:12px;font-weight:700;font-size:0.9rem;}
+.review-card figcaption small{display:block;font-weight:500;font-size:0.74rem;color:var(--dust);margin-top:2px;}
+.review-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-family:var(--ff-display);font-weight:800;font-size:0.95rem;color:#04130A;background:linear-gradient(135deg,var(--aurora),var(--lime));}
+
+/* --- hero: tek ana buton + metin bağlantısı --- */
+.hero-textlink{display:inline-flex;align-items:center;gap:8px;padding:19px 10px;font-weight:700;font-size:1rem;color:var(--ice);border-bottom:0;transition:color .25s,gap .25s var(--ease);}
+.hero-textlink:hover{color:var(--aurora);gap:13px;}
+.hero-actions{align-items:center;}
+
+/* --- indirim şeridi: mobilde tek satır --- */
+.announce-short{display:none;}
+
+/* --- infinity zoom: daha kısa yolculuk --- */
+html.inf-on .infinity{height:340vh;}
+
+@media (max-width:700px){
+  .reviews-head{align-items:flex-start;}
+  .reviews-score{padding:12px 18px;}
+  .reviews-score strong{font-size:2rem;}
+  .reviews-rail{padding-inline:20px;scroll-padding-inline:20px;gap:12px;}
+  .review-card{padding:22px 20px 20px;}
+  .hero-textlink{padding:8px 10px;font-size:0.92rem;}
+  .announce-long{display:none;}
+  .announce-short{display:inline;}
+  .announce-bar a{display:inline;margin:0 0 0 6px;}
+  .announce-timer{margin:0 4px;}
+  html.inf-on .infinity{height:280vh;}
+}
+
+/* --- Bolu yerel sayfaları --- */
+.article-content ul.local-nap,.article-content ul.local-links{list-style:none;padding:0;display:grid;gap:10px;}
+.article-content ul.local-nap li{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--glass);margin:0;}
+.article-content ul.local-links li{margin:0;padding-left:18px;position:relative;}
+.article-content ul.local-links li::before{content:'→';position:absolute;left:0;color:var(--aurora);}

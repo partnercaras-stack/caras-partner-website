@@ -104,9 +104,9 @@
 <!-- ============ ANNOUNCEMENT BAR ============ -->
 <div class="announce-bar" id="announceBar">
   <span>
-    🔥 <strong>%25 İndirim</strong> — Son kontenjanlar dolmadan randevu alın!
+    🔥 <strong>%25 İndirim</strong><span class="announce-long"> — Son kontenjanlar dolmadan randevu alın!</span>
     <span class="announce-timer" id="countdownTimer" aria-live="polite">--</span>
-    <a href="rezervasyon">Hemen randevu alın →</a>
+    <a href="rezervasyon"><span class="announce-long">Hemen randevu alın</span><span class="announce-short">Randevu alın</span> →</a>
   </span>
   <button class="announce-close" id="announceClose" aria-label="Kapat">&times;</button>
 </div>
@@ -233,7 +233,7 @@
     </p>
     <div class="hero-actions">
       <a href="rezervasyon" class="btn btn-solid btn-lg" data-magnetic>Ücretsiz Dijital Analiz</a>
-      <a href="hizmetler" class="btn btn-outline btn-lg" data-magnetic><span>Hizmetleri İncele</span></a>
+      <a href="hizmetler" class="hero-textlink">Hizmetleri inceleyin <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -365,9 +365,7 @@
   <div class="infinity-pin">
     <div class="tunnel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="inf-word">Reklam</p>
-    <p class="inf-word">SEO</p>
-    <p class="inf-word">Web sitesi</p>
-    <p class="inf-word">Yapay zekâ</p>
+    <p class="inf-word">Web &amp; SEO</p>
     <p class="inf-word">Tek çatı<span>.</span></p>
     <p class="hud inf-hud" aria-hidden="true">Yakınlaşma <b id="infZoom">1</b>×</p>
   </div>
@@ -435,6 +433,85 @@
     </div>
   </div>
 </section>
+
+<!-- HOME-REVIEWS:START -->
+<section class="section reviews-section" id="yorumlar">
+  <div class="wrap">
+    <div class="section-head reviews-head">
+      <div>
+        <p class="kicker reveal">Müşteri Yorumları</p>
+        <h2 class="reveal">Müşterilerimiz Google'da ne diyor?</h2>
+      </div>
+      <a class="reviews-score reveal" href="https://www.google.com/maps/dir//Caras+Partner+%7C+Dijital+Reklam+Ajans%C4%B1,+Tabaklar,+%C4%B0zzet+Baysal+Cd.+G%C3%BCler2+%C4%B0%C5%9F+Han%C4%B1,+14100+Bolu+Merkez%2FBolu/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x409d3f3187a5bc9f:0xc8f31d5a3ebb548?sa=X&amp;ved=1t:57443&amp;ictx=111" target="_blank" rel="noopener" aria-label="Google'da 5,0 puan, 32 yorum. Tüm yorumları Google'da görün">
+        <strong>5,0</strong>
+        <span><span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span><small>Google'da 32 yorum →</small></span>
+      </a>
+    </div>
+  </div>
+  <div class="reviews-rail" tabindex="0" aria-label="Müşteri yorumları, yana kaydırılabilir">
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Caras Partner ile web sitesi ve Google işletme profilimizin kurulumu için çalıştık. Süreç boyunca bizimle ilgilendiler ve istediğimiz şeyleri eksiksiz şekilde hazırlayıp teslim ettiler. İşimizi ve sektörümüzü anlayarak hareket etmeleri hoşumuza gitti. Aklımıza takılan konularda da yardımcı oldular. Emeği geçen arkadaşlara teşekkür ederiz, işini düzgün yapan bir firma tavsiye ederiz.</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">B</span><span>Bolu Garanti Beton Kesim<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Aldığımız danışmanlık hizmeti sayesinde reklam çalışmalarımızı çok daha doğru ve etkili bir şekilde yönetmeye başladık. Paylaşılan bilgi, yönlendirme ve tavsiyelerin ardından reklamlarımızdan gelen müşteri sayısında gözle görülür bir artış yaşadık. Süreç boyunca gösterilen ilgi ve profesyonel destekten oldukça memnun kaldık. Katkılarınız için teşekkür ederiz.</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">B</span><span>berke bartu karaçayır<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Pilot Gear olarak e-ticaret sitemizin kurulumu için Caras Partner ile çalıştık. İhtiyaçlarımızı dinleyip bize uygun bir web sitesi ve e-ticaret altyapısı hazırladılar. Süreç boyunca iletişim konusunda sorun yaşamadık ve istediğimiz şekilde teslim aldık. İşlerini takip eden ve çözüm odaklı yaklaşan bir ekip.</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">P</span><span>plt gear<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Caras Partner ile çalışmaktan çok memnun kaldım. İhtiyaçları doğru analiz eden, reklam süreçlerini profesyonel ve özenli şekilde yöneten bir ekip. İletişimleri oldukça iyi ve sonuç odaklı çalışıyorlar. Dijital reklam konusunda güvenilir bir ekip arayanlara kesinlikle tavsiye ederim.</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">S</span><span>Sena<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Çalışma tarzlarından ve disiplinlerinden çok etkilendim gönül rahatlığıyla bundan sonraki çalışmalarımda beraber devam edebileceğim bir ajans bulduğum için gerçekten çok mutluyum</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">O</span><span>Onur Erdem<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Aldığımız danışmanlık hizmetinden,edindiğimiz bilgiler ve tavsiyelerden sonra verdiğimiz reklamları görüp gelen müşterilerimizde çok iyi bir artış oldu.Teşekkür ederiz.</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">B</span><span>berkay yıldırım<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>websitesi için burayı tercih ettik. her şey tek kelimeyle harikaydı, website sürecimiz caras partner sayesinde kolay bi şekilde halledildi. kesinlikle öneriyorum</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">Ö</span><span>Özgür Doğan Ulus<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>İlgili, hızlı ve profesyonel bir ekip. Süreç boyunca iletişimleri çok iyiydi, verdikleri hizmetten memnun kaldım. Tavsiye ederim.</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">O</span><span>oğuzhan aygül<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Çok iyi tesisat şirketimin Google sıralamasını yükseltti en üstlere çıktı</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">H</span><span>Hybris<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Yeni bir web sitesi yaptırdım 10.000₺ tuttu gerçekten fiyat performans</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">Y</span><span>YILMAZ OĞUZHAN HASKAN<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Kesinlikle güvenebilirsiniz.Süreçlerinizi profesyonellikle yürütürler.Teşekkürler tekrardan</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">E</span><span>Ege Fuçucu<small>Google yorumu</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <span class="review-stars" role="img" aria-label="5 üzerinden 5 yıldız"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg></span>
+        <blockquote>Web sitesini güncellettim tam bir fiyat performans.</blockquote>
+        <figcaption><span class="review-avatar" aria-hidden="true">E</span><span>Emre Özdoğan<small>Google yorumu</small></span></figcaption>
+      </figure>
+  </div>
+</section>
+<!-- HOME-REVIEWS:END -->
 
 <!-- ============ REFERANSLAR ============ -->
 <section class="logos-section" id="referanslar">

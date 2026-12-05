@@ -19,7 +19,7 @@ const business = require('../content/business');
 
 const ROOT = path.join(__dirname, '..');
 const SITE_URL = business.url; // e.g. https://www.caraspartner.com
-const DIRS = ['', 'blog', 'hizmetler', 'sektorler'];
+const DIRS = ['', 'blog', 'hizmetler', 'sektorler', 'bolu'];
 
 function listHtml() {
   const files = [];

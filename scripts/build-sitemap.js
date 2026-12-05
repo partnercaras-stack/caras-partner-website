@@ -10,6 +10,7 @@ const { articles } = require('../content');
 const { services } = require('../content/services');
 const { industries } = require('../content/industries');
 const T = require('./blog-templates');
+const local = require('../content/bolu-hizmetleri');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -40,7 +41,9 @@ function buildSitemap() {
     priority: a.pillar ? '0.9' : '0.8'
   }));
 
-  const urls = [...staticPages, ...servicePages, ...industryPages, ...blogPages]
+  const localPages = local.pages.map((p) => ({ loc: `/bolu/${p.slug}`, priority: '0.85' }));
+
+  const urls = [...staticPages, ...localPages, ...servicePages, ...industryPages, ...blogPages]
     .map((p) => {
       const lastmod = p.lastmod ? `\n    <lastmod>${p.lastmod}</lastmod>` : '';
       return `  <url>\n    <loc>${T.SITE_URL}${p.loc}</loc>${lastmod}\n    <priority>${p.priority}</priority>\n  </url>`;
@@ -49,11 +52,18 @@ function buildSitemap() {
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
-  return staticPages.length + servicePages.length + industryPages.length + blogPages.length;
+  return staticPages.length + localPages.length + servicePages.length + industryPages.length + blogPages.length;
 }
 
+// Tüm arama motorlarına ve yapay zekâ tarayıcılarına açık. Yapay zekâ botları adlarıyla
+// da yazılır ki izin açıkça görülsün; içerik özetleri için /llms.txt gösterilir.
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot',
+  'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'meta-externalagent', 'Amazonbot', 'CCBot', 'Bingbot'];
+
 function buildRobots() {
-  const content = `User-agent: *\nAllow: /\n\nSitemap: ${T.SITE_URL}/sitemap.xml\n`;
+  const content = `User-agent: *\nAllow: /\n\n# Yapay zekâ tarayıcıları: içerik açıktır (bkz. /llms.txt)\n` +
+    AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n') +
+    `\nSitemap: ${T.SITE_URL}/sitemap.xml\n`;
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), content, 'utf8');
 }
 

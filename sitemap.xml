@@ -61,6 +61,30 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://www.caraspartner.com/bolu/web-tasarim</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/bolu/seo</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/bolu/google-isletme-profili</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/bolu/google-ads</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/bolu/instagram-reklam</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/bolu/sosyal-medya</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.caraspartner.com/hizmetler/ai-otomasyon</loc>
     <priority>0.85</priority>
   </url>
@@ -175,6 +199,21 @@
   <url>
     <loc>https://www.caraspartner.com/sektorler/yerel-isletmeler</loc>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/blog/bolu-isletmeleri-icin-instagram-reklam-rehberi</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/blog/boluda-google-haritalarda-ust-siraya-cikmak</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.caraspartner.com/blog/boluda-web-sitesi-yaptirmak-rehberi</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.caraspartner.com/blog/core-web-vitals-site-hizi-rehberi</loc>

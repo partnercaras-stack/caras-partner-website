@@ -234,23 +234,6 @@ document.addEventListener('click', (e) => {
   });
 })();
 
-function scramble(el) {
-  if (REDUCED || el.dataset.scrambled) return;
-  el.dataset.scrambled = '1';
-  const node = Array.from(el.childNodes).find((n) => n.nodeType === 3 && n.textContent.trim());
-  if (!node) return;
-  const final = node.textContent, glyphs = '01<>/#▚▞▙';
-  let frame = 0;
-  const total = 18;
-  const step = () => {
-    frame++;
-    const shown = Math.floor((frame / total) * final.length);
-    node.textContent = final.split('').map((ch, i) => (i < shown || ch === ' ' ? ch : glyphs[(Math.random() * glyphs.length) | 0])).join('');
-    if (frame < total) setTimeout(step, 34); else node.textContent = final;
-  };
-  step();
-}
-
 // ===================== SCROLL REVEAL =====================
 (() => {
   const els = $$('.reveal');
@@ -264,7 +247,6 @@ function scramble(el) {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('in-view');
-      if (entry.target.classList.contains('kicker')) scramble(entry.target);
       io.unobserve(entry.target);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -386,9 +368,10 @@ function scramble(el) {
     }, { threshold: 0.35 }).observe(video);
   }
   if (!MOTION) return;
-  gsap.fromTo(frame, { scale: 0.6, borderRadius: 60 }, {
-    scale: 1, borderRadius: window.innerWidth < 700 ? 18 : 28, ease: 'none',
-    scrollTrigger: { trigger: frame, start: 'top 98%', end: 'center 52%', scrub: 0.5 },
+  // Çerçeve yok: film ölçeklenmez, kaydırdıkça yumuşakça belirir.
+  gsap.fromTo(frame, { opacity: 0 }, {
+    opacity: 1, ease: 'none',
+    scrollTrigger: { trigger: frame, start: 'top 95%', end: 'top 45%', scrub: 0.5 },
   });
 })();
 
@@ -482,7 +465,7 @@ function scramble(el) {
 })();
 
 // ===================== BÖLÜMLER ARASI UÇUŞ =====================
-// Her bölüm uzaktan yaklaşarak gelir, geçilince kameranın arkasına doğru büyüyüp kaybolur.
+// Her bölüm uzaktan yaklaşarak gelir.
 (() => {
   if (!MOTION) return;
   const small = window.innerWidth < 700;
@@ -492,11 +475,7 @@ function scramble(el) {
       scale: 1, opacity: 1, ease: 'none', immediateRender: false,
       scrollTrigger: { trigger: section, start: 'top 100%', end: 'top 48%', scrub: 0.5 },
     });
-    if (section.id === 'iletisim' || section.id === 'surec' || el.classList.contains('film-head')) return;
-    gsap.fromTo(el, { scale: 1, opacity: 1 }, {
-      scale: small ? 1.06 : 1.16, opacity: 0, ease: 'power1.in', immediateRender: false, transformOrigin: '50% 100%',
-      scrollTrigger: { trigger: section, start: 'bottom 42%', end: 'bottom 0%', scrub: 0.5 },
-    });
+    // Çıkışta soldurma yok: okunmakta olan son satırlar kaybolmasın.
   });
   ScrollTrigger.sort();
 })();
@@ -517,7 +496,8 @@ function scramble(el) {
     skew += (Math.max(-14, Math.min(14, dy * 0.35)) - skew) * 0.12;
     state.forEach((r) => {
       if (!r.half) return;
-      r.x += r.dir * (60 * dt + dy * 0.9);
+      // Kendi kendine akmaz; yalnızca sayfa kaydırılırken hareket eder.
+      r.x += r.dir * dy * 0.9;
       r.x = ((r.x % r.half) + r.half) % r.half;
       r.row.style.transform = 'translate3d(' + (-r.x) + 'px,0,0) skewX(' + (-skew * r.dir) + 'deg)';
     });

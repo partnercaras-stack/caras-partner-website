@@ -13,6 +13,8 @@ const path = require('path');
 const { categories: serviceCategories, services, getGroup } = require('../content/services');
 const { industries } = require('../content/industries');
 const bolu = require('../content/bolu');
+const local = require('../content/bolu-hizmetleri');
+const { localBusinessSchema } = require('./local-schema');
 const { articles: blogArticles, getArticle, readingTime } = require('../content');
 const T = require('./blog-templates');
 
@@ -423,28 +425,7 @@ function renderBoluPage() {
   const toc = extractToc(bolu.bodyHtml);
 
   const jsonLd = [
-    {
-      '@context': 'https://schema.org',
-      '@type': ['Organization', 'ProfessionalService'],
-      '@id': `${T.SITE_URL}/#organization`,
-      name: T.business.name,
-      url: T.business.url,
-      logo: T.business.logo,
-      image: T.business.logoFull,
-      telephone: T.business.telephone,
-      email: T.business.email,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: T.business.address.streetAddress,
-        addressLocality: T.business.address.addressLocality,
-        addressRegion: T.business.address.addressRegion,
-        postalCode: T.business.address.postalCode,
-        addressCountry: T.business.address.addressCountry
-      },
-      areaServed: 'TR',
-      openingHoursSpecification: T.business.openingHours.schema,
-      sameAs: T.business.sameAs
-    },
+    localBusinessSchema(),
     T.breadcrumbJsonLd([
       { label: 'Ana Sayfa', url: T.SITE_URL },
       { label: 'Bolu', url }
@@ -477,6 +458,10 @@ function renderBoluPage() {
     ${renderTocBlock(toc)}
     <div class="article-content">
       ${bolu.bodyHtml}
+      <h2 id="bolu-hizmetleri">Bolu’ya Özel Hizmet Sayfaları</h2>
+      <ul class="local-links">
+        ${local.pages.map((p) => `<li><a href="bolu/${p.slug}.html">${T.escapeHtml(p.title)}</a></li>`).join('\n        ')}
+      </ul>
       ${renderFaqBlock(bolu.faq)}
     </div>
   </div>

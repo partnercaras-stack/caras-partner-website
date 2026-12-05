@@ -10,7 +10,7 @@
     "build:pages": "node scripts/build-pages.js",
     "build:sitemap": "node scripts/build-sitemap.js",
     "sync:chrome": "node scripts/sync-chrome.js",
-    "build": "npm run build:blog && npm run build:pages && npm run build:sitemap && npm run sync:chrome && npm run build:seo && npm run build:assistant",
+    "build": "npm run build:blog && npm run build:pages && npm run build:local && npm run build:sitemap && npm run build:reviews && npm run sync:chrome && npm run build:seo && npm run build:assistant && npm run build:llms",
     "build:seo": "node scripts/finalize-seo.js",
     "check:seo": "node scripts/check-seo.js",
     "test": "npm run check:seo",
@@ -18,7 +18,10 @@
     "deploy": "npm run build && npm run stage:deploy && wrangler pages deploy .deploy --project-name caras-partner --branch main",
     "test:anthropic": "node scripts/test_anthropic_direct.js",
     "test:local": "node scripts/test_local_post.js",
-    "build:assistant": "node scripts/build-assistant.js"
+    "build:assistant": "node scripts/build-assistant.js",
+    "build:reviews": "node scripts/build-reviews.js",
+    "build:local": "node scripts/build-local.js",
+    "build:llms": "node scripts/build-llms.js"
   },
   "dependencies": {
     "nodemailer": "^6.9.14",

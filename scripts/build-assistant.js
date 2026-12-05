@@ -17,6 +17,7 @@ const business = require('../content/business');
 const { articles } = require('../content');
 const { services } = require('../content/services');
 const { industries } = require('../content/industries');
+const reviews = require('../content/reviews');
 
 const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -146,6 +147,13 @@ add({
   text: "Bolu'dan Türkiye'nin dört bir yanına, farklı sektörlerden markalarla çalışıyoruz. Logolarını referanslar sayfamızda görebilirsiniz.",
   url: '/referanslar',
   keywords: 'referans referanslar müşteri müşterileriniz kimlerle çalıştınız örnek iş portföy markalar',
+});
+
+add({
+  id: 'yorumlar', type: 'core', title: 'Müşteri yorumları',
+  text: `Google İşletme Profilimizde ${reviews.count} yorum var ve puanımız ${reviews.rating}. Yorumlardan bazılarını ana sayfamızda okuyabilir, tamamını Google'da görebilirsiniz.`,
+  url: '/#yorumlar',
+  keywords: 'yorum yorumlar müşteri yorumları değerlendirme puan google yorumları memnun memnuniyet güvenilir mi güvenilir tavsiye şikayet',
 });
 
 // ---------- 4) Hizmet sayfaları ----------
